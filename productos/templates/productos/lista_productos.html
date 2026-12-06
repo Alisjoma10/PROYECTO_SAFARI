@@ -1,0 +1,220 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de productos | POS Safari</title>
+    <link rel="stylesheet" href="{% static 'productos/productos.css' %}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- FRANJA SUPERIOR -->
+    <header class="main-header">
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Mostrar u ocultar menú">
+            ☰
+        </button>
+
+        <div class="header-title">
+            SISTEMA DE ADMINISTRACIÓN
+            <span>PARQUE SAFARI CHILE</span>
+        </div>
+
+        <div class="header-user">
+            <div class="user-avatar">A</div>
+            <div>
+                <strong>{{ request.user.nombre }}</strong>
+                <span>Administrador</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-body">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <img src="{% static 'productos/img/logo_safari.jpg' %}"
+                     alt="Logo Parque Safari">
+            </div>
+
+            <div class="menu-label">MENÚ PRINCIPAL</div>
+
+            <nav class="menu">
+
+                <a href="{% url 'inicio_pos' %}" class="menu-link">
+                    <span class="menu-icon">⌂</span>
+                    <span class="menu-text">Inicio</span>
+                </a>
+
+                <a href="{% url 'lista_productos' %}" class="menu-link active">
+                    <span class="menu-icon">▦</span>
+                    <span class="menu-text">Control productos</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <span class="menu-icon">🎟</span>
+                    <span class="menu-text">Control atracciones</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <span class="menu-icon">♙</span>
+                    <span class="menu-text">Control de personal</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                Sistema de uso interno
+                <strong>Parque Safari · 2026</strong>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="breadcrumb">Administración / Productos</span>
+                    <h1>Catálogo de productos</h1>
+                    <p>Administra los productos de nuestros puntos de venta.</p>
+                </div>
+            </div>
+
+            <section class="catalog-content">
+
+                <div class="summary">
+
+                    <div class="summary-card">
+                        <span>Productos disponibles</span>
+                        <strong>{{ productos.count }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Categorías</span>
+                        <strong>{{ categorias.count }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Puntos de venta</span>
+                        <strong>{{ puntos_venta.count }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="catalog-header">
+                    <div>
+                        <h2>Productos registrados</h2>
+                        <p>Consulta y administra el catálogo del parque.</p>
+                    </div>
+
+                    <button class="btn-primary" type="button" disabled
+                            title="Disponible en el siguiente paso">
+                        + Agregar producto
+                    </button>
+                </div>
+
+                <form method="GET" class="filters">
+
+                    <input type="search"
+                           name="buscar"
+                           placeholder="Buscar producto..."
+                           value="{{ buscar }}">
+
+                    <select name="categoria">
+                        <option value="">Todas las categorías</option>
+                        {% for categoria in categorias %}
+                        <option value="{{ categoria.id_categoria }}"
+                            {% if categoria_seleccionada == categoria.id_categoria|stringformat:"s" %}selected{% endif %}>
+                            {{ categoria.nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="punto_venta">
+                        <option value="">Todos los puntos de venta</option>
+                        {% for punto in puntos_venta %}
+                        <option value="{{ punto.id_punto_venta }}"
+                            {% if punto_seleccionado == punto.id_punto_venta|stringformat:"s" %}selected{% endif %}>
+                            {{ punto.nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit" class="btn-filter">Filtrar</button>
+
+                    <a href="{% url 'lista_productos' %}" class="btn-clear">
+                        Limpiar
+                    </a>
+
+                </form>
+
+                <div class="product-grid">
+
+                    {% for producto in productos %}
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            {% if producto.imagen %}
+                            <img src="{{ producto.imagen }}"
+                                 alt="{{ producto.nombre }}">
+                            {% else %}
+                            <div class="no-image">🦁</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-info">
+                            <span class="category">
+                                {{ producto.categoria.nombre }}
+                            </span>
+
+                            <h3>{{ producto.nombre }}</h3>
+                            <p>{{ producto.descripcion }}</p>
+
+                            <div class="product-footer">
+                                <strong>${{ producto.precio }}</strong>
+                                <span class="status">Disponible</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    {% empty %}
+
+                    <div class="empty-state">
+                        <span>🔎</span>
+                        <h3>No encontramos productos</h3>
+                        <p>Prueba modificando los filtros de búsqueda.</p>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("collapsed");
+    });
+</script>
+
+</body>
+</html>

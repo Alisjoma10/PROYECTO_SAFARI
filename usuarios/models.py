@@ -59,6 +59,12 @@ class UsuarioRol(models.Model):
 
     class Meta:
         db_table = 'usuario_rol'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['usuario'],
+                name='uq_usuario_rol_unico'
+            )
+        ]
 
     def __str__(self):
         return f'{self.usuario.nombre} - {self.rol.nombre}'
