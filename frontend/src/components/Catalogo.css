@@ -1,0 +1,27 @@
+.encabezado-productos { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.gestion-productos .boton-principal, .gestion-productos .boton-secundario, .gestion-productos .boton-desactivar {
+  border-radius: 7px; padding: 10px 15px; font-weight: 600; border: 1px solid transparent;
+}
+.gestion-productos .boton-principal { background: var(--verde, #30432c); color: white; }
+.gestion-productos .boton-secundario { background: white; color: var(--verde, #30432c); border-color: #c4cdc0; }
+.gestion-productos .boton-desactivar { background: #fff3ee; color: #963c2f; border-color: #e8c6bc; }
+.form-producto { background: white; border: 1px solid var(--borde, #deded6); border-radius: 12px; padding: 24px; margin: 20px 0; }
+.form-producto h2 { margin-top: 0; }
+.producto-campos { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.producto-campos label { display: flex; flex-direction: column; gap: 7px; font-weight: 600; min-width: 0; }
+.producto-campos input:not([type=checkbox]), .producto-campos select, .producto-campos textarea { width: 100%; min-width: 0; border: 1px solid #d5dbd1; border-radius: 7px; background: white; color: inherit; font: inherit; padding: 10px; }
+.producto-campos textarea { resize: vertical; }
+.campo-completo { grid-column: 1 / -1; }
+.selector-menus { border: 1px solid #d5dbd1; border-radius: 7px; padding: 12px; min-width: 0; }
+.selector-menus legend { font-weight: 600; }
+.producto-campos label.opcion-check { flex-direction: row; align-items: center; margin: 6px 0; font-weight: normal; }
+.selector-menus small { display: block; color: #677365; margin-top: 8px; }
+.acciones-form { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.acciones-producto { display: flex; gap: 8px; margin-top: 14px; }
+.acciones-producto button { flex: 1; min-width: 0; padding: 10px 5px !important; font-size: 13px; }
+.aviso-producto { background: #e7ebdf; color: #30432c; padding: 14px; border-radius: 8px; margin: 16px 0; }
+.producto-inactivo { border-color: #c7c7c7; }
+.producto-precio .etiqueta-inactiva { color: #8a4135; background: #f6e7e2; }
+.gestion-productos .filtros-productos { grid-template-columns: 2fr 1fr 1fr 1fr auto; }
+@media (max-width: 1200px) { .gestion-productos .filtros-productos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 650px) { .producto-campos, .gestion-productos .filtros-productos { grid-template-columns: 1fr; } .form-producto { padding: 16px; } }

@@ -1,84 +1,172 @@
-from rest_framework.decorators import (
-    api_view,
-    authentication_classes,
-    permission_classes
-)
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+from rest_framework import serializers
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 
-from productos.models import Producto, Categoria
 from operaciones.models import PuntoVenta
+from productos.models import Atraccion, Categoria, Menu, MenuProducto, Producto
 from usuarios.permisos import tiene_rol
 
 
-@api_view(['GET'])
-@authentication_classes([SessionAuthentication])
-@permission_classes([IsAuthenticated])
-def catalogo_api(request):
+class EsAdministrador(BasePermission):
+    message = 'No tienes permisos para acceder.'
 
-    if not tiene_rol(request.user, 'ADMINISTRADOR'):
-        return Response({
-            'error': 'No tienes permisos para acceder.'
-        }, status=403)
+    def has_permission(self, request, view):
+        return tiene_rol(request.user, 'ADMINISTRADOR')
 
-    productos = Producto.objects.filter(
-        estado=True
-    ).select_related(
-        'categoria'
-    ).prefetch_related(
-        'menuproducto_set__menu__punto_venta'
-    ).order_by('nombre')
 
-    datos_productos = []
+class ProductoSerializer(serializers.ModelSerializer):
+    menu_ids = serializers.PrimaryKeyRelatedField(
+        queryset=Menu.objects.all(), many=True, write_only=True
+    )
+    precio = serializers.IntegerField(min_value=0, max_value=2147483647)
+    imagen = serializers.URLField(max_length=255, allow_blank=True, required=False)
 
-    for producto in productos:
+    class Meta:
+        model = Producto
+        fields = (
+            'nombre', 'descripcion', 'precio', 'imagen', 'estado',
+            'categoria', 'atraccion', 'menu_ids',
+        )
 
-        puntos = {}
+    def validate_imagen(self, valor):
+        if valor and not valor.lower().startswith(('http://', 'https://')):
+            raise serializers.ValidationError('Utiliza una URL HTTP o HTTPS.')
+        return valor
 
-        for relacion in producto.menuproducto_set.all():
+    def validate_menu_ids(self, menus):
+        if len({menu.pk for menu in menus}) != len(menus):
+            raise serializers.ValidationError('No repitas un menú.')
+        return menus
 
-            punto = relacion.menu.punto_venta
+    def sincronizar_menus(self, producto, menus):
+        ids = [menu.pk for menu in menus]
+        MenuProducto.objects.filter(producto=producto).exclude(
+            menu_id__in=ids
+        ).delete()
+        for menu in menus:
+            MenuProducto.objects.get_or_create(menu=menu, producto=producto)
 
-            if punto.estado and relacion.menu.estado:
-                puntos[punto.pk] = {
-                    'id': punto.pk,
-                    'nombre': punto.nombre,
-                }
+    def create(self, validated_data):
+        menus = validated_data.pop('menu_ids')
+        producto = Producto.objects.create(**validated_data)
+        self.sincronizar_menus(producto, menus)
+        return producto
 
-        datos_productos.append({
-            'id': producto.pk,
-            'nombre': producto.nombre,
-            'descripcion': producto.descripcion,
-            'precio': producto.precio,
-            'imagen': str(producto.imagen or ''),
-            'categoria_id': producto.categoria_id,
-            'categoria': producto.categoria.nombre,
-            'puntos_venta': list(puntos.values()),
-        })
+    def update(self, instance, validated_data):
+        menus = validated_data.pop('menu_ids', None)
+        producto = super().update(instance, validated_data)
+        if menus is not None:
+            self.sincronizar_menus(producto, menus)
+        return producto
 
-    categorias = Categoria.objects.filter(
-        estado=True
-    ).order_by('nombre')
 
-    puntos_venta = PuntoVenta.objects.filter(
-        estado=True
-    ).order_by('nombre')
+def consulta_productos():
+    return Producto.objects.select_related(
+        'categoria', 'atraccion'
+    ).prefetch_related('menuproducto_set__menu__punto_venta')
 
-    return Response({
-        'productos': datos_productos,
+
+def datos_producto(producto):
+    puntos = {}
+    menus = []
+    for relacion in producto.menuproducto_set.all():
+        menu = relacion.menu
+        punto = menu.punto_venta
+        menus.append(menu.pk)
+        puntos[punto.pk] = {'id': punto.pk, 'nombre': punto.nombre}
+
+    return {
+        'id': producto.pk,
+        'nombre': producto.nombre,
+        'descripcion': producto.descripcion,
+        'precio': producto.precio,
+        'imagen': producto.imagen or '',
+        'estado': producto.estado,
+        'categoria_id': producto.categoria_id,
+        'categoria': producto.categoria.nombre,
+        'atraccion_id': producto.atraccion_id,
+        'atraccion': producto.atraccion.nombre if producto.atraccion else None,
+        'menu_ids': sorted(menus),
+        'puntos_venta': list(puntos.values()),
+    }
+
+
+def datos_catalogo():
+    categorias = Categoria.objects.order_by('nombre')
+    atracciones = Atraccion.objects.order_by('nombre')
+    puntos = PuntoVenta.objects.order_by('nombre')
+    menus = Menu.objects.select_related('punto_venta').order_by(
+        'punto_venta__nombre', 'nombre'
+    )
+
+    return {
+        'productos': [datos_producto(p) for p in consulta_productos().order_by('nombre')],
         'categorias': [
-            {
-                'id': categoria.pk,
-                'nombre': categoria.nombre,
-            }
-            for categoria in categorias
+            {'id': c.pk, 'nombre': c.nombre, 'estado': c.estado}
+            for c in categorias
+        ],
+        'atracciones': [
+            {'id': a.pk, 'nombre': a.nombre, 'estado': a.estado}
+            for a in atracciones
         ],
         'puntos_venta': [
-            {
-                'id': punto.pk,
-                'nombre': punto.nombre,
-            }
-            for punto in puntos_venta
+            {'id': p.pk, 'nombre': p.nombre, 'estado': p.estado}
+            for p in puntos
         ],
-    })
+        'menus': [
+            {
+                'id': m.pk, 'nombre': m.nombre, 'estado': m.estado,
+                'punto_venta_id': m.punto_venta_id,
+                'punto_venta': m.punto_venta.nombre,
+                'punto_activo': m.punto_venta.estado,
+            }
+            for m in menus
+        ],
+    }
+
+
+def respuesta_errores(serializer):
+    mensajes = []
+    for campo, errores in serializer.errors.items():
+        if isinstance(errores, list):
+            mensajes.append(f"{campo}: {', '.join(map(str, errores))}")
+        else:
+            mensajes.append(f'{campo}: {errores}')
+    return Response({'error': ' / '.join(mensajes)}, status=400)
+
+
+@api_view(['GET', 'POST'])
+@authentication_classes([SessionAuthentication])
+@permission_classes([IsAuthenticated, EsAdministrador])
+def catalogo_api(request):
+    if request.method == 'GET':
+        return Response(datos_catalogo())
+
+    serializer = ProductoSerializer(data=request.data)
+    if not serializer.is_valid():
+        return respuesta_errores(serializer)
+
+    with transaction.atomic():
+        producto = serializer.save()
+        datos = datos_producto(consulta_productos().get(pk=producto.pk))
+    return Response(datos, status=201)
+
+
+@api_view(['PATCH'])
+@authentication_classes([SessionAuthentication])
+@permission_classes([IsAuthenticated, EsAdministrador])
+def producto_detalle_api(request, producto_id):
+    with transaction.atomic():
+        producto = get_object_or_404(
+            Producto.objects.select_for_update(), pk=producto_id
+        )
+        serializer = ProductoSerializer(producto, data=request.data, partial=True)
+        if not serializer.is_valid():
+            return respuesta_errores(serializer)
+        producto = serializer.save()
+        datos = datos_producto(consulta_productos().get(pk=producto.pk))
+    return Response(datos)
