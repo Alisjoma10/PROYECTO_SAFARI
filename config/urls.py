@@ -3,10 +3,13 @@ from django.urls import path, include
 
 from usuarios.api import sesion_api, login_api, logout_api
 from productos.api import catalogo_api, producto_detalle_api
-from productos.api_atracciones import (
+from productos.api_atracciones import(
     atracciones_api,
-    atraccion_detalle_api
-)
+    atraccion_detalle_api)
+
+from usuarios.api_personal import(
+    personal_api,
+    personal_detalle_api)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -22,4 +25,7 @@ urlpatterns = [
     # Interfaces anteriores
     path('', include('usuarios.urls')),
     path('productos/', include('productos.urls')),
+    path('api/personal/', personal_api),
+    path('api/personal/<int:trabajador_id>/', personal_detalle_api),
+    
 ]

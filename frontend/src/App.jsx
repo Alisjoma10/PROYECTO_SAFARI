@@ -71,6 +71,7 @@ function Panel({ usuario, cerrarSesion, error, csrfToken }) {
 
         {usuario.rol === 'ADMINISTRADOR' && (
           <>
+
             <button
               className={seccion === 'productos' ? 'activo' : ''}
               onClick={() => setSeccion('productos')}
@@ -84,6 +85,14 @@ function Panel({ usuario, cerrarSesion, error, csrfToken }) {
             >
               Control de atracciones
             </button>
+
+            <button
+              className={seccion === 'personal' ? 'activo' : ''}
+              onClick={() => setSeccion('personal')}
+            >
+              Control de personal
+            </button>
+
           </>
         )}
 
@@ -121,6 +130,14 @@ function Panel({ usuario, cerrarSesion, error, csrfToken }) {
         {seccion === 'atracciones' &&
           usuario.rol === 'ADMINISTRADOR' && (
             <Atracciones
+              consultarAPI={consultarAPI}
+              csrfToken={csrfToken}
+            />
+        )}
+
+        {seccion === 'personal' &&
+          usuario.rol === 'ADMINISTRADOR' && (
+            <Personal
               consultarAPI={consultarAPI}
               csrfToken={csrfToken}
             />
