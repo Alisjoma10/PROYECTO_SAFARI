@@ -1,12 +1,11 @@
-
 from django.shortcuts import render
-from django.contrib.auth.decorators import login_required
+from usuarios.permisos import requiere_rol
 
 from productos.models import Producto, Categoria
 from operaciones.models import PuntoVenta
 
 
-@login_required(login_url='iniciar_sesion')
+@requiere_rol('ADMINISTRADOR')
 def lista_productos(request):
 
     productos = Producto.objects.filter(

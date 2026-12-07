@@ -24,3 +24,8 @@ db.sqlite3
 #--- Archivos temporales del sistema
 Thumbs.db
 .DS_Store
+.venv/
+venv312/
+node_modules/
+dist/
+.env
