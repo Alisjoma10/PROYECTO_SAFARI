@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Catalogo from './components/Catalogo'
+import Atracciones from './components/Atracciones'
 import './App.css'
 
 const nombresRoles = {
@@ -54,17 +55,77 @@ function Panel({ usuario, cerrarSesion, error, csrfToken }) {
         <div className="usuario"><strong>{usuario.nombre}</strong><small>{nombresRoles[usuario.rol]}</small></div>
       </header>
       <aside className="menu-lateral">
-        <h2>PARQUE SAFARI</h2><span className="menu-titulo">MENÚ PRINCIPAL</span>
-        <button className={seccion === 'inicio' ? 'activo' : ''} onClick={() => setSeccion('inicio')}>Inicio</button>
-        {usuario.rol === 'ADMINISTRADOR' && <button className={seccion === 'productos' ? 'activo' : ''}
-          onClick={() => setSeccion('productos')}>Control de productos</button>}
-        <button className="cerrar-sesion" onClick={cerrarSesion}>Cerrar sesión</button>
+
+        <h2>PARQUE SAFARI</h2>
+
+        <span className="menu-titulo">
+          MENÚ PRINCIPAL
+        </span>
+
+        <button
+          className={seccion === 'inicio' ? 'activo' : ''}
+          onClick={() => setSeccion('inicio')}
+        >
+          Inicio
+        </button>
+
+        {usuario.rol === 'ADMINISTRADOR' && (
+          <>
+            <button
+              className={seccion === 'productos' ? 'activo' : ''}
+              onClick={() => setSeccion('productos')}
+            >
+              Control de productos
+            </button>
+
+            <button
+              className={seccion === 'atracciones' ? 'activo' : ''}
+              onClick={() => setSeccion('atracciones')}
+            >
+              Control de atracciones
+            </button>
+          </>
+        )}
+
+        <button
+          className="cerrar-sesion"
+          onClick={cerrarSesion}
+        >
+          Cerrar sesión
+        </button>
+
       </aside>
       <main className="contenido">
-        {error && <div role="alert" className="error">{error}</div>}
-        {seccion === 'inicio' && <><h1>Bienvenido, {usuario.nombre}</h1><p>Panel de {nombresRoles[usuario.rol]}</p></>}
-        {seccion === 'productos' && usuario.rol === 'ADMINISTRADOR' &&
-          <Catalogo consultarAPI={consultarAPI} csrfToken={csrfToken} />}
+
+        {error && (
+          <div role="alert" className="error">
+            {error}
+          </div>
+        )}
+
+        {seccion === 'inicio' && (
+          <>
+            <h1>Bienvenido, {usuario.nombre}</h1>
+            <p>Panel de {nombresRoles[usuario.rol]}</p>
+          </>
+        )}
+
+        {seccion === 'productos' &&
+          usuario.rol === 'ADMINISTRADOR' && (
+            <Catalogo
+              consultarAPI={consultarAPI}
+              csrfToken={csrfToken}
+            />
+        )}
+
+        {seccion === 'atracciones' &&
+          usuario.rol === 'ADMINISTRADOR' && (
+            <Atracciones
+              consultarAPI={consultarAPI}
+              csrfToken={csrfToken}
+            />
+        )}
+
       </main>
     </div>
   )
