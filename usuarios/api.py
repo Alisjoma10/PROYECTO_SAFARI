@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.cache import never_cache
 
 from usuarios.permisos import obtener_rol
-
+from operaciones.servicios_jornada import incorporar_cajero
 
 ROLES_VALIDOS = (
     'ADMINISTRADOR',
@@ -76,6 +76,8 @@ def login_api(request):
         }, status=403)
 
     login(request, usuario)
+        if informacion['rol'] == 'CAJERO':
+        incorporar_cajero(usuario)
 
     return JsonResponse({
         'usuario': informacion,

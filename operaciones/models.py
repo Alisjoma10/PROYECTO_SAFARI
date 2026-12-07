@@ -3,8 +3,22 @@ from django.utils import timezone
 from usuarios.models import Usuario
 
 
+class JornadaGeneral(models.Model):
+    id_jornada_general = models.AutoField(primary_key=True)
+
+    fecha = models.DateField(unique=True)
+    fecha_inicio = models.DateTimeField(default=timezone.now)
+    fecha_fin = models.DateTimeField(null=True, blank=True)
+    estado = models.CharField(max_length=20, default='ACTIVA')
+
+    class Meta:
+        db_table = 'jornada_general'
+
+    def __str__(self):
+        return f'Jornada general {self.fecha}'
 
 
+#-----------------------------------------------------------------------------
 class Jornada(models.Model):
     id_jornada = models.AutoField(primary_key=True)
 
@@ -13,16 +27,26 @@ class Jornada(models.Model):
         on_delete=models.PROTECT,
         db_column='id_usuario'
     )
+        jornada_general = models.ForeignKey(
+        JornadaGeneral,
+        on_delete=models.PROTECT,
+        db_column='id_jornada_general',
+        null=True,
+        blank=True
+    )
 
     fecha_inicio = models.DateTimeField(default=timezone.now)
     fecha_fin = models.DateTimeField(null=True, blank=True)
     estado = models.CharField(max_length=20, default='ACTIVA')
 
-    class Meta:
+        class Meta:
         db_table = 'jornada'
-
-    def __str__(self):
-        return f'Jornada {self.id_jornada} - {self.usuario.nombre}'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['jornada_general', 'usuario'],
+                name='uq_jornada_general_usuario'
+            )
+        ]
 
     
 #-----------------------------------------------------------------------------
@@ -85,6 +109,12 @@ class Caja(models.Model):
     fecha_apertura = models.DateTimeField(default=timezone.now)
     fecha_cierre = models.DateTimeField(null=True, blank=True)
     estado = models.CharField(max_length=20, default='ABIERTA')
+        tipo_cierre = models.CharField(
+        max_length=12,
+        blank=True,
+        default=''
+    )
+
 
     class Meta:
         db_table = 'caja'

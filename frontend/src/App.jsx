@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Catalogo from './components/Catalogo'
 import Atracciones from './components/Atracciones'
 import './App.css'
+import Jornadas from './components/Jornadas'
 
 const nombresRoles = {
   ADMINISTRADOR: 'Administrador', CAJERO: 'Cajero', MESERO: 'Garzón', COCINA: 'Cocina',
@@ -96,12 +97,23 @@ function Panel({ usuario, cerrarSesion, error, csrfToken }) {
           </>
         )}
 
+      {['ADMINISTRADOR', 'CAJERO'].includes(usuario.rol) && (
         <button
-          className="cerrar-sesion"
-          onClick={cerrarSesion}
+          className={seccion === 'jornadas' ? 'activo' : ''}
+          onClick={() => setSeccion('jornadas')}
         >
-          Cerrar sesión
+          {usuario.rol === 'ADMINISTRADOR'
+            ? 'Jornadas y asignaciones'
+            : 'Mi caja'}
         </button>
+      )}
+
+      <button
+        className="cerrar-sesion"
+        onClick={cerrarSesion}
+      >
+        Cerrar sesión
+      </button>
 
       </aside>
       <main className="contenido">
@@ -142,6 +154,16 @@ function Panel({ usuario, cerrarSesion, error, csrfToken }) {
               csrfToken={csrfToken}
             />
         )}
+        {seccion === 'jornadas' &&
+  ['ADMINISTRADOR', 'CAJERO'].includes(usuario.rol) && (
+
+    <Jornadas
+      consultarAPI={consultarAPI}
+      csrfToken={csrfToken}
+      rol={usuario.rol}
+    />
+
+)}
 
       </main>
     </div>
