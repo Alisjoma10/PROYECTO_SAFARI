@@ -13,12 +13,13 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from usuarios.models import Usuario
-from usuarios.permisos import obtener_rol, tiene_rol
+from usuarios.permisos import obtener_rol
+from ventas.resumen import resumen_caja
 
 from operaciones.models import (
     JornadaGeneral,
     Jornada,
-    Caja,
+    Caja, MovimientoCaja,
     PuntoVenta,
     AsignacionPuntoVenta,
 )
@@ -26,8 +27,7 @@ from operaciones.models import (
 from operaciones.servicios_jornada import (
     fecha_local,
     hora_cierre,
-    cerrar_jornadas_vencidas,
-    bloquear_jornada_general,
+    bloquear_jornada_general, incorporar_cajero,
 )
 
 
@@ -37,9 +37,10 @@ class OperacionSerializer(serializers.Serializer):
         choices=[
             'iniciar',
             'asignar',
+            'seleccionar_pos',
             'ingresar',
             'abrir',
-            'cerrar',
+            'cerrar', 'retiro', 'ingreso',
         ]
     )
 
@@ -52,6 +53,8 @@ class OperacionSerializer(serializers.Serializer):
         required=False,
         min_value=1
     )
+
+    descripcion = serializers.CharField(max_length=255, required=False, allow_blank=True)
 
     monto = serializers.JSONField(
         required=False
@@ -76,9 +79,10 @@ def datos_jornada(jornada):
     if jornada is None:
         return None
 
-    caja = Caja.objects.filter(
-        jornada=jornada
-    ).first()
+    cajas = Caja.objects.filter(jornada=jornada)
+    caja = cajas.filter(estado='ABIERTA').first()
+    if caja is None:
+        caja = cajas.order_by('-fecha_apertura', '-pk').first()
 
     asignacion = AsignacionPuntoVenta.objects.filter(
         jornada=jornada,
@@ -90,13 +94,15 @@ def datos_jornada(jornada):
     return {
         'id': jornada.pk,
         'estado': jornada.estado,
+        'cajas_cerradas': cajas.filter(estado='CERRADA').count(),
         'fecha_inicio': jornada.fecha_inicio,
         'fecha_fin': jornada.fecha_fin,
 
         'punto_venta': {
             'id': asignacion.punto_venta_id,
             'nombre': asignacion.punto_venta.nombre,
-        } if asignacion else None,
+            'tipo': asignacion.punto_venta.tipo,
+        } if asignacion and asignacion.punto_venta.estado else None,
 
         'caja': {
             'id': caja.pk,
@@ -106,6 +112,7 @@ def datos_jornada(jornada):
             'fecha_apertura': caja.fecha_apertura,
             'fecha_cierre': caja.fecha_cierre,
             'tipo_cierre': caja.tipo_cierre,
+            **resumen_caja(caja),
         } if caja else None,
     }
 
@@ -130,13 +137,14 @@ def datos_panel(usuario, rol):
 
         cajeros = Usuario.objects.filter(
             is_active=True,
-            usuariorol__rol__nombre='CAJERO'
+            usuariorol__rol__nombre__in=['CAJERO', 'MESERO', 'ADMINISTRADOR']
         ).distinct().order_by('nombre')
 
         resultado['cajeros'] = [
             {
                 'id': cajero.pk,
                 'nombre': cajero.nombre,
+                'rol': obtener_rol(cajero),
                 'jornada': datos_jornada(
                     Jornada.objects.filter(
                         jornada_general=general,
@@ -147,17 +155,20 @@ def datos_panel(usuario, rol):
             for cajero in cajeros
         ]
 
+    if rol in ('CAJERO', 'ADMINISTRADOR'):
+
         resultado['puntos_venta'] = [
             {
                 'id': punto.pk,
                 'nombre': punto.nombre,
+                'tipo': punto.tipo,
             }
             for punto in PuntoVenta.objects.filter(
                 estado=True
             ).order_by('nombre')
         ]
 
-    else:
+    if rol in ('CAJERO', 'ADMINISTRADOR'):
 
         resultado['mi_jornada'] = datos_jornada(
             Jornada.objects.filter(
@@ -175,7 +186,7 @@ def ejecutar_operacion(usuario, rol, datos):
     accion = datos['accion']
 
     general = bloquear_jornada_general(
-        crear=accion in ['iniciar', 'ingresar']
+        crear=True
     )
 
     if general is None:
@@ -186,16 +197,17 @@ def ejecutar_operacion(usuario, rol, datos):
     if accion == 'iniciar':
         return
 
-    if accion == 'asignar':
+    if accion in ('asignar', 'seleccionar_pos'):
 
-        cajero = Usuario.objects.filter(
-            pk=datos.get('usuario_id'),
-            is_active=True
-        ).first()
+        if accion == 'seleccionar_pos':
+            cajero = usuario
+        else:
+            cajero = Usuario.objects.filter(
+                pk=datos.get('usuario_id'),
+                is_active=True
+            ).first()
 
-        if cajero is None or not tiene_rol(
-            cajero, 'CAJERO'
-        ):
+        if cajero is None or obtener_rol(cajero) not in ('CAJERO', 'MESERO', 'ADMINISTRADOR'):
             raise ValidationError(
                 'Debes seleccionar un cajero válido.'
             )
@@ -210,15 +222,18 @@ def ejecutar_operacion(usuario, rol, datos):
                 'El punto de venta no está disponible.'
             )
 
+        if obtener_rol(cajero) == 'MESERO' and punto.tipo != 'RESTAURANTE':
+            raise ValidationError('El garzón solo puede ser asignado a restaurante.')
+
         jornada, _ = Jornada.objects.get_or_create(
             jornada_general=general,
             usuario=cajero
         )
 
         if jornada.estado != 'ACTIVA':
-            raise ValidationError(
-                'La jornada del cajero está cerrada.'
-            )
+            jornada.estado = 'ACTIVA'
+            jornada.fecha_fin = None
+            jornada.save(update_fields=['estado', 'fecha_fin'])
 
         asignaciones = AsignacionPuntoVenta.objects.filter(
             jornada=jornada,
@@ -256,15 +271,13 @@ def ejecutar_operacion(usuario, rol, datos):
             'Tu jornada ya se encuentra cerrada.'
         )
 
-    caja = Caja.objects.filter(
-        jornada=jornada
-    ).first()
+    caja = Caja.objects.filter(jornada=jornada, estado='ABIERTA').first()
 
     if accion == 'abrir':
 
         if caja is not None:
             raise ValidationError(
-                'Ya existe una caja para esta jornada.'
+                'Ya tienes una caja abierta.'
             )
 
         if not AsignacionPuntoVenta.objects.filter(
@@ -274,7 +287,7 @@ def ejecutar_operacion(usuario, rol, datos):
         ).exists():
 
             raise ValidationError(
-                'El administrador debe asignarte un POS.'
+                'Selecciona un punto de venta antes de abrir tu caja.'
             )
 
         if 'monto' not in datos:
@@ -286,6 +299,16 @@ def ejecutar_operacion(usuario, rol, datos):
             jornada=jornada,
             monto_inicial=datos['monto']
         )
+
+    elif accion in ('retiro', 'ingreso'):
+        if not caja or caja.estado != 'ABIERTA':
+            raise ValidationError('Debes tener una caja abierta.')
+        monto = datos.get('monto', 0)
+        if monto <= 0 or not datos.get('descripcion'):
+            raise ValidationError('Ingresa monto positivo y motivo.')
+        if accion == 'retiro' and monto > resumen_caja(caja)['efectivo_esperado']:
+            raise ValidationError('El retiro supera el efectivo esperado.')
+        MovimientoCaja.objects.create(caja=caja, monto=monto, descripcion=datos['descripcion'], tipo_movimiento=accion.upper())
 
     elif accion == 'cerrar':
 
@@ -301,26 +324,15 @@ def ejecutar_operacion(usuario, rol, datos):
                 'El horario de cierre diario ha finalizado.'
             )
 
-        caja.monto_final = datos.get('monto')
+        if 'monto' not in datos:
+            raise ValidationError('Ingresa el efectivo contado para cerrar manualmente.')
+        caja.monto_final = datos['monto']
         caja.estado = 'CERRADA'
         caja.tipo_cierre = 'MANUAL'
         caja.fecha_cierre = ahora
 
         caja.save()
 
-        AsignacionPuntoVenta.objects.filter(
-            jornada=jornada,
-            estado='ACTIVA'
-        ).update(
-            estado='FINALIZADA',
-            fecha_fin=ahora
-        )
-
-        jornada.estado = 'CERRADA'
-        jornada.fecha_fin = ahora
-        jornada.save(
-            update_fields=['estado', 'fecha_fin']
-        )
 
 
 @api_view(['GET', 'POST'])
@@ -335,7 +347,7 @@ def jornadas_api(request):
             'error': 'No tienes permisos para acceder.'
         }, status=403)
 
-    cerrar_jornadas_vencidas()
+    incorporar_cajero(request.user)
 
     if request.method == 'GET':
 
@@ -353,14 +365,17 @@ def jornadas_api(request):
     datos = serializer.validated_data
 
     acciones = {
-        'ADMINISTRADOR': ['iniciar', 'asignar'],
-        'CAJERO': ['ingresar', 'abrir', 'cerrar'],
+        'ADMINISTRADOR': ['iniciar', 'asignar', 'seleccionar_pos', 'ingresar', 'abrir', 'cerrar', 'retiro', 'ingreso'],
+        'CAJERO': ['seleccionar_pos', 'ingresar', 'abrir', 'cerrar', 'retiro', 'ingreso'],
     }
 
     if datos['accion'] not in acciones[rol]:
         return Response({
             'error': 'No tienes permiso para esta operación.'
         }, status=403)
+
+    if datos['accion'] == 'seleccionar_pos' and datos.get('usuario_id', request.user.pk) != request.user.pk:
+        return Response({'error': 'Solo puedes cambiar tu propio POS.'}, status=403)
 
     try:
 

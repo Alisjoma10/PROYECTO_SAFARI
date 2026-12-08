@@ -5,12 +5,17 @@ from operaciones.models import PuntoVenta
 class Categoria(models.Model):
 
     id_categoria = models.AutoField(primary_key=True)
+    tipo = models.CharField(max_length=50, choices=PuntoVenta.TIPOS)
     nombre = models.CharField(max_length=100)
     descripcion = models.CharField(max_length=255)
     estado = models.BooleanField(default=True)
 
     class Meta:
         db_table = 'categoria'
+        constraints = [models.CheckConstraint(
+            condition=models.Q(tipo__in=['RESTAURANTE', 'ATRACCIONES', 'TIENDA']),
+            name='ck_categoria_tipo_valido'
+        )]
 
 
     def __str__(self):
@@ -57,6 +62,7 @@ class Producto(models.Model):
     nombre = models.CharField(max_length=150)
     descripcion = models.CharField(max_length=255)
     precio = models.PositiveIntegerField()
+    requiere_preparacion = models.BooleanField(default=False)
     imagen = models.CharField(max_length=255, blank=True)
     estado = models.BooleanField(default=True)
 

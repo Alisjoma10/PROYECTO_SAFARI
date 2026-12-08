@@ -13,7 +13,25 @@ from usuarios.api_personal import(
 
 from operaciones.api_jornadas import jornadas_api
 
+from productos.api_configuracion import configuracion_api
+from productos.api_entradas import entradas_api
+from ventas.api import ventas_api, consumos_api, historial_caja_api, autorizar_precio_api
+from ventas.api_reportes import reportes_api
+from restaurante.api import restaurante_api, mesas_api
+
 urlpatterns = [
+    path('api/configuracion/<str:grupo>/', configuracion_api),
+    path('api/configuracion/<str:grupo>/<int:registro_id>/', configuracion_api),
+    path('api/atracciones/<int:atraccion_id>/entradas/', entradas_api),
+    path('api/atracciones/<int:atraccion_id>/entradas/<int:producto_id>/', entradas_api),
+    path('api/ventas/', ventas_api),
+    path('api/autorizar-precio/', autorizar_precio_api),
+    path('api/consumos/', consumos_api),
+    path('api/historial-caja/', historial_caja_api),
+    path('api/reportes/', reportes_api),
+    path('api/restaurante/', restaurante_api),
+    path('api/mesas/', mesas_api),
+    path('api/mesas/<int:mesa_id>/', mesas_api),
     path('admin/', admin.site.urls),
 
     # API REST

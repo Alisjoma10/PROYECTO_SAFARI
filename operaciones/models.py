@@ -5,7 +5,6 @@ from usuarios.models import Usuario
 
 class JornadaGeneral(models.Model):
     id_jornada_general = models.AutoField(primary_key=True)
-
     fecha = models.DateField(unique=True)
     fecha_inicio = models.DateTimeField(default=timezone.now)
     fecha_fin = models.DateTimeField(null=True, blank=True)
@@ -18,7 +17,9 @@ class JornadaGeneral(models.Model):
         return f'Jornada general {self.fecha}'
 
 
-#-----------------------------------------------------------------------------
+# ---------------------------------------------------------
+
+
 class Jornada(models.Model):
     id_jornada = models.AutoField(primary_key=True)
 
@@ -27,7 +28,8 @@ class Jornada(models.Model):
         on_delete=models.PROTECT,
         db_column='id_usuario'
     )
-        jornada_general = models.ForeignKey(
+
+    jornada_general = models.ForeignKey(
         JornadaGeneral,
         on_delete=models.PROTECT,
         db_column='id_jornada_general',
@@ -39,7 +41,7 @@ class Jornada(models.Model):
     fecha_fin = models.DateTimeField(null=True, blank=True)
     estado = models.CharField(max_length=20, default='ACTIVA')
 
-        class Meta:
+    class Meta:
         db_table = 'jornada'
         constraints = [
             models.UniqueConstraint(
@@ -48,22 +50,37 @@ class Jornada(models.Model):
             )
         ]
 
-    
-#-----------------------------------------------------------------------------
+    def __str__(self):
+        return f'Jornada {self.id_jornada} - {self.usuario.nombre}'
+
+
+# ---------------------------------------------------------
+
 
 class PuntoVenta(models.Model):
+    TIPOS = [
+        ('RESTAURANTE', 'Restaurante'),
+        ('ATRACCIONES', 'Atracciones'),
+        ('TIENDA', 'Tienda'),
+    ]
+
     id_punto_venta = models.AutoField(primary_key=True)
-    nombre = models.CharField(max_length=100)
-    tipo = models.CharField(max_length=50)
+    nombre = models.CharField(max_length=100, unique=True)
+    tipo = models.CharField(max_length=50, choices=TIPOS)
     estado = models.BooleanField(default=True)
 
     class Meta:
         db_table = 'punto_venta'
+        constraints = [models.CheckConstraint(
+            condition=models.Q(tipo__in=['RESTAURANTE', 'ATRACCIONES', 'TIENDA']),
+            name='ck_tipo_punto_venta_valido'
+        )]
 
     def __str__(self):
         return self.nombre
 
-#----------------------------------------------
+
+# ---------------------------------------------------------
 
 
 class AsignacionPuntoVenta(models.Model):
@@ -91,14 +108,14 @@ class AsignacionPuntoVenta(models.Model):
     def __str__(self):
         return f'{self.jornada.usuario.nombre} - {self.punto_venta.nombre}'
 
-#-----------------------------------------------------------------------------------------------
 
+# ---------------------------------------------------------
 
 
 class Caja(models.Model):
     id_caja = models.AutoField(primary_key=True)
 
-    jornada = models.OneToOneField(
+    jornada = models.ForeignKey(
         Jornada,
         on_delete=models.PROTECT,
         db_column='id_jornada'
@@ -109,12 +126,12 @@ class Caja(models.Model):
     fecha_apertura = models.DateTimeField(default=timezone.now)
     fecha_cierre = models.DateTimeField(null=True, blank=True)
     estado = models.CharField(max_length=20, default='ABIERTA')
-        tipo_cierre = models.CharField(
+
+    tipo_cierre = models.CharField(
         max_length=12,
         blank=True,
         default=''
     )
-
 
     class Meta:
         db_table = 'caja'
@@ -122,7 +139,8 @@ class Caja(models.Model):
     def __str__(self):
         return f'Caja {self.id_caja} - {self.jornada.usuario.nombre}'
 
-#----------------------------------------------------------------------------
+
+# ---------------------------------------------------------
 
 
 class MovimientoCaja(models.Model):

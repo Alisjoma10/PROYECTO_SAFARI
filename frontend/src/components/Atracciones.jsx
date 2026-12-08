@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './Catalogo.css'
+import {Numero, enviar} from './Comun'
 
 const formularioVacio = {
   nombre: '',
@@ -19,6 +20,8 @@ export default function Atracciones({
 }) {
 
   const [atracciones, setAtracciones] = useState([])
+  const [entrada, setEntrada] = useState(null)
+  const [menusEntrada, setMenusEntrada] = useState([])
   const [busqueda, setBusqueda] = useState('')
   const [filtroEstado, setFiltroEstado] = useState('')
   const [form, setForm] = useState(null)
@@ -171,6 +174,25 @@ export default function Atracciones({
     }
   }
 
+  async function abrirEntrada(atraccion, producto = null) {
+    try {
+      const catalogo = await consultarAPI('/api/productos/')
+      setMenusEntrada(catalogo.menus.filter(m => m.tipo === 'ATRACCIONES' && m.estado && m.punto_activo))
+      setEntrada({atraccion: atraccion.id, id: producto?.id, nombre: producto?.nombre || '', descripcion: producto?.descripcion || '', precio: producto ? String(producto.precio) : '', imagen: producto?.imagen || '', menu_ids: producto?.menu_ids || [], estado: producto?.estado ?? true})
+      setError(''); setMensaje('')
+    } catch (fallo) {setError(fallo.message)}
+  }
+  async function guardarEntrada(e) {
+    e.preventDefault()
+    setProcesando(true);setError('');setMensaje('')
+    try {
+      const ruta = `/api/atracciones/${entrada.atraccion}/entradas/${entrada.id ? entrada.id+'/' : ''}`
+      const datos = {nombre:entrada.nombre, descripcion:entrada.descripcion, precio:Number(entrada.precio), imagen:entrada.imagen, menu_ids:entrada.menu_ids, estado:entrada.estado}
+      actualizarLista(await enviar(consultarAPI, csrfToken, ruta, datos, entrada.id ? 'PATCH' : 'POST'))
+      setEntrada(null);setMensaje('Entrada guardada correctamente.')
+    } catch (fallo) {setError(fallo.message)} finally {setProcesando(false)}
+  }
+
   const filtradas = atracciones.filter(atraccion => {
 
     const coincideNombre = atraccion.nombre
@@ -248,6 +270,15 @@ export default function Atracciones({
         </div>
       )}
 
+      {entrada && <form className="form-producto" onSubmit={guardarEntrada}><h2>{entrada.id?'Editar entrada':'Nueva entrada'}</h2><fieldset disabled={procesando} className="producto-campos">
+        <label>Nombre<input required maxLength={150} value={entrada.nombre} onChange={e=>setEntrada({...entrada,nombre:e.target.value})}/></label>
+        <label>Precio CLP<Numero value={entrada.precio} onChange={v=>setEntrada({...entrada,precio:v})}/></label>
+        <label>Descripción<input required maxLength={255} value={entrada.descripcion} onChange={e=>setEntrada({...entrada,descripcion:e.target.value})}/></label>
+        <label>Imagen (opcional)<input type="url" maxLength={255} value={entrada.imagen} onChange={e=>setEntrada({...entrada,imagen:e.target.value})}/></label>
+        <label>Menú de atracciones<select required value={entrada.menu_ids[0] || ''} onChange={e=>setEntrada({...entrada,menu_ids:e.target.value?[Number(e.target.value)]:[]})}><option value="">Seleccionar</option>{menusEntrada.map(m=><option key={m.id} value={m.id}>{m.punto_venta} — {m.nombre}</option>)}</select></label>
+        <label className="opcion-check"><input type="checkbox" checked={entrada.estado} onChange={e=>setEntrada({...entrada,estado:e.target.checked})}/> Entrada activa</label>
+        <button type="button" className="boton-secundario" onClick={()=>setEntrada(null)}>Cancelar</button><button className="boton-principal" disabled={!entrada.menu_ids.length}>Guardar entrada</button>
+      </fieldset></form>}
       {form && (
 
         <form className="form-producto" onSubmit={guardar}>
@@ -383,7 +414,8 @@ export default function Atracciones({
 
               <p>{atraccion.descripcion}</p>
 
-              <strong>Productos asociados</strong>
+              <strong>Entradas asociadas</strong>
+              <button className="boton-secundario" disabled={procesando || !atraccion.estado} onClick={()=>abrirEntrada(atraccion)}>+ Agregar entrada</button>
 
               {atraccion.productos.length === 0 && (
                 <p>Sin productos asociados.</p>
@@ -397,6 +429,7 @@ export default function Atracciones({
                   {' — '}
                   {formatoPrecio(producto.precio)}
                   {!producto.estado && ' (Inactivo)'}
+                  {' '}<button className="boton-secundario" disabled={procesando} onClick={()=>abrirEntrada(atraccion,producto)}>Editar entrada</button>
 
                 </p>
 

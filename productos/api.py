@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from operaciones.models import PuntoVenta
 from productos.models import Atraccion, Categoria, Menu, MenuProducto, Producto
 from usuarios.permisos import tiene_rol
+from ventas.validaciones import Entero
 
 
 class EsAdministrador(BasePermission):
@@ -22,14 +23,14 @@ class ProductoSerializer(serializers.ModelSerializer):
     menu_ids = serializers.PrimaryKeyRelatedField(
         queryset=Menu.objects.all(), many=True, write_only=True
     )
-    precio = serializers.IntegerField(min_value=0, max_value=2147483647)
+    precio = Entero(min_value=0, max_value=2147483647)
     imagen = serializers.URLField(max_length=255, allow_blank=True, required=False)
 
     class Meta:
         model = Producto
         fields = (
             'nombre', 'descripcion', 'precio', 'imagen', 'estado',
-            'categoria', 'atraccion', 'menu_ids',
+            'categoria', 'atraccion', 'menu_ids', 'requiere_preparacion',
         )
 
     def validate_imagen(self, valor):
@@ -41,6 +42,27 @@ class ProductoSerializer(serializers.ModelSerializer):
         if len({menu.pk for menu in menus}) != len(menus):
             raise serializers.ValidationError('No repitas un menú.')
         return menus
+
+    def validate(self, datos):
+        producto = self.instance
+        categoria = datos.get('categoria', getattr(producto, 'categoria', None))
+        atraccion = datos.get('atraccion', getattr(producto, 'atraccion', None))
+        activo = datos.get('estado', getattr(producto, 'estado', True))
+        preparacion = datos.get('requiere_preparacion', getattr(producto, 'requiere_preparacion', False))
+        menus = datos.get('menu_ids')
+        if menus is None:
+            menus = [r.menu for r in producto.menuproducto_set.all()] if producto else []
+        if any(m.punto_venta.tipo != categoria.tipo for m in menus):
+            raise serializers.ValidationError('Los menús deben corresponder al tipo de la categoría.')
+        if (categoria.tipo == 'ATRACCIONES') != bool(atraccion):
+            raise serializers.ValidationError('Las entradas requieren una atracción y los otros productos no.')
+        if preparacion and categoria.tipo != 'RESTAURANTE':
+            raise serializers.ValidationError('Solo los alimentos pueden requerir preparación.')
+        if activo and (not categoria.estado or not any(m.estado and m.punto_venta.estado for m in menus)):
+            raise serializers.ValidationError('Un producto activo necesita categoría y menú activos.')
+        if activo and atraccion and not atraccion.estado:
+            raise serializers.ValidationError('La atracción está deshabilitada.')
+        return datos
 
     def sincronizar_menus(self, producto, menus):
         ids = [menu.pk for menu in menus]
@@ -84,6 +106,8 @@ def datos_producto(producto):
         'nombre': producto.nombre,
         'descripcion': producto.descripcion,
         'precio': producto.precio,
+        'requiere_preparacion': producto.requiere_preparacion,
+        'tipo': producto.categoria.tipo,
         'imagen': producto.imagen or '',
         'estado': producto.estado,
         'categoria_id': producto.categoria_id,
@@ -106,7 +130,7 @@ def datos_catalogo():
     return {
         'productos': [datos_producto(p) for p in consulta_productos().order_by('nombre')],
         'categorias': [
-            {'id': c.pk, 'nombre': c.nombre, 'estado': c.estado}
+            {'id': c.pk, 'nombre': c.nombre, 'estado': c.estado, 'tipo': c.tipo}
             for c in categorias
         ],
         'atracciones': [
@@ -114,7 +138,7 @@ def datos_catalogo():
             for a in atracciones
         ],
         'puntos_venta': [
-            {'id': p.pk, 'nombre': p.nombre, 'estado': p.estado}
+            {'id': p.pk, 'nombre': p.nombre, 'estado': p.estado, 'tipo': p.tipo}
             for p in puntos
         ],
         'menus': [
@@ -123,6 +147,7 @@ def datos_catalogo():
                 'punto_venta_id': m.punto_venta_id,
                 'punto_venta': m.punto_venta.nombre,
                 'punto_activo': m.punto_venta.estado,
+                'tipo': m.punto_venta.tipo,
             }
             for m in menus
         ],

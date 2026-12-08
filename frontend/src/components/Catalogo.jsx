@@ -7,7 +7,7 @@ const formatoPrecio = (precio) => new Intl.NumberFormat('es-CL', {
 
 const formularioVacio = () => ({
   nombre: '', descripcion: '', precio: '', imagen: '',
-  categoria: '', atraccion: '', menu_ids: [], estado: true,
+  categoria: '', atraccion: '', menu_ids: [], estado: true, requiere_preparacion: false,
 })
 
 function FormularioProducto({ datos, producto, guardar, cancelar, ocupado, error }) {
@@ -20,8 +20,10 @@ function FormularioProducto({ datos, producto, guardar, cancelar, ocupado, error
     atraccion: producto.atraccion_id == null ? '' : String(producto.atraccion_id),
     menu_ids: [...producto.menu_ids],
     estado: producto.estado,
+    requiere_preparacion: producto.requiere_preparacion,
   } : formularioVacio())
 
+  const [tipo, setTipo] = useState(producto?.tipo || 'RESTAURANTE')
   function cambiar(campo, valor) {
     setForm(anterior => ({ ...anterior, [campo]: valor }))
   }
@@ -66,7 +68,7 @@ function FormularioProducto({ datos, producto, guardar, cancelar, ocupado, error
     maxLength={10}
     value={form.precio}
     onChange={e => {
-      if (/^[0-9]*$/.test(e.target.value)) {
+      if (/^[0-9]*$/.test(e.target.value) && Number(e.target.value) <= 2147483647) {
         cambiar('precio', e.target.value)
       }
     }}
@@ -76,22 +78,24 @@ function FormularioProducto({ datos, producto, guardar, cancelar, ocupado, error
             <textarea required maxLength={255} rows={3} value={form.descripcion}
               onChange={e => cambiar('descripcion', e.target.value)} />
           </label>
+          <label>Tipo de POS<select value={tipo} onChange={e => {setTipo(e.target.value);setForm({...form,categoria:'',atraccion:'',menu_ids:[],requiere_preparacion:false})}}><option value="RESTAURANTE">Restaurante</option><option value="ATRACCIONES">Atracciones</option><option value="TIENDA">Tienda</option></select></label>
           <label>Categoría
             <select required value={form.categoria} onChange={e => cambiar('categoria', e.target.value)}>
               <option value="">Seleccionar categoría</option>
-              {datos.categorias.map(c => <option key={c.id} value={c.id}>
+              {datos.categorias.filter(c => c.tipo === tipo && (c.estado || String(c.id) === form.categoria)).map(c => <option key={c.id} value={c.id}>
                 {c.nombre}{!c.estado ? ' (inactiva)' : ''}
               </option>)}
             </select>
           </label>
-          <label>Atracción (opcional)
-            <select value={form.atraccion} onChange={e => cambiar('atraccion', e.target.value)}>
+          {tipo === 'ATRACCIONES' && <label>Atracción
+            <select required value={form.atraccion} onChange={e => cambiar('atraccion', e.target.value)}>
               <option value="">Sin atracción</option>
               {datos.atracciones.map(a => <option key={a.id} value={a.id}>
                 {a.nombre}{!a.estado ? ' (inactiva)' : ''}
               </option>)}
             </select>
-          </label>
+          </label>}
+          {tipo === 'RESTAURANTE' && <label className="opcion-check"><input type="checkbox" checked={form.requiere_preparacion} onChange={e=>cambiar('requiere_preparacion',e.target.checked)}/> Requiere preparación en cocina</label>}
           <label className="campo-completo">URL de fotografía (opcional)
             <input type="url" maxLength={255} placeholder="https://..." value={form.imagen}
               onChange={e => cambiar('imagen', e.target.value)} />
@@ -99,7 +103,7 @@ function FormularioProducto({ datos, producto, guardar, cancelar, ocupado, error
           <fieldset className="campo-completo selector-menus">
             <legend>Menús y puntos de venta</legend>
             {datos.menus.length === 0 && <p>No hay menús registrados.</p>}
-            {datos.menus.map(menu => (
+            {datos.menus.filter(m => m.tipo === tipo).map(menu => (
               <label key={menu.id} className="opcion-check">
                 <input type="checkbox" checked={form.menu_ids.includes(menu.id)}
                   onChange={e => cambiarMenu(menu.id, e.target.checked)} />
@@ -107,7 +111,7 @@ function FormularioProducto({ datos, producto, guardar, cancelar, ocupado, error
                 {(!menu.estado || !menu.punto_activo) && ' (inactivo)'}
               </label>
             ))}
-            <small>Puedes asignar varios menús. Sin menú, el producto queda sin asignar a un POS.</small>
+            <small>Asigna los menús correspondientes. Un producto activo requiere al menos un menú activo.</small>
           </fieldset>
           <label className="opcion-check campo-completo">
             <input type="checkbox" checked={form.estado}

@@ -1,3 +1,4 @@
+import re
 from django.core.exceptions import ValidationError
 
 
@@ -6,6 +7,8 @@ def validar_rut(rut):
         raise ValidationError('Debe ingresar un RUT.')
 
     rut = rut.strip().upper()
+    if not re.fullmatch(r'(?:[0-9]{1,8}-?[0-9K]|[0-9]{1,2}\.[0-9]{3}\.[0-9]{3}-[0-9K])', rut):
+        raise ValidationError('RUT no valido.')
     rut = rut.replace('.', '').replace('-', '')
 
     if len(rut) < 2 or len(rut) > 9:

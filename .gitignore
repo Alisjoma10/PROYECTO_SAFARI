@@ -29,3 +29,12 @@ venv312/
 node_modules/
 dist/
 .env
+
+# Evidencias y archivos locales
+evidencias_e2e/
+.venv/
+.env
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc

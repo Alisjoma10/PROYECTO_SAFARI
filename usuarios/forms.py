@@ -29,3 +29,9 @@ class FormularioModificacionUsuario(UserChangeForm):
             self.fields['roles'].initial = UsuarioRol.objects.filter(
                 usuario=self.instance
             ).values_list('rol_id', flat=True)
+
+    def clean_roles(self):
+        roles = self.cleaned_data['roles']
+        if len(roles) > 1:
+            raise forms.ValidationError('Solo se permite un rol por usuario.')
+        return roles

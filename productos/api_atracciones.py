@@ -62,6 +62,9 @@ def datos_atraccion(atraccion):
                 'id': producto.pk,
                 'nombre': producto.nombre,
                 'precio': producto.precio,
+                'descripcion': producto.descripcion,
+                'imagen': producto.imagen,
+                'menu_ids': list(producto.menuproducto_set.values_list('menu_id', flat=True)),
                 'estado': producto.estado,
             }
             for producto in atraccion.producto_set.all()

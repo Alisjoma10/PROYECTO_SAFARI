@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.cache import never_cache
 
 from usuarios.permisos import obtener_rol
-from operaciones.servicios_jornada import incorporar_cajero
+from operaciones.servicios_jornada import incorporar_cajero, iniciar_dia
 
 ROLES_VALIDOS = (
     'ADMINISTRADOR',
@@ -49,8 +49,11 @@ def login_api(request):
     try:
         datos = json.loads(request.body)
 
-        correo = datos.get('correo', '').strip()
+        correo = datos.get('correo', '')
         contrasena = datos.get('contrasena', '')
+        if not isinstance(correo, str) or not isinstance(contrasena, str):
+            raise ValueError()
+        correo = correo.strip().lower()
 
     except (ValueError, AttributeError):
         return JsonResponse({
@@ -76,8 +79,10 @@ def login_api(request):
         }, status=403)
 
     login(request, usuario)
-        if informacion['rol'] == 'CAJERO':
+    if informacion['rol'] in ('CAJERO', 'MESERO', 'ADMINISTRADOR'):
         incorporar_cajero(usuario)
+    else:
+        iniciar_dia()
 
     return JsonResponse({
         'usuario': informacion,

@@ -1,5 +1,6 @@
 
 from django.urls import path
+from usuarios.views import panel_cocina
 from usuarios.views import (
     iniciar_sesion,
     inicio_pos,
@@ -10,6 +11,7 @@ from usuarios.views import (
 )
 
 urlpatterns = [
+    path("cocina/", panel_cocina, name="panel_cocina"),
     path('', iniciar_sesion, name='iniciar_sesion'),
     path('inicio/', inicio_pos, name='inicio_pos'),
 

@@ -82,6 +82,8 @@ class OcupacionMesa(models.Model):
 
 class Pedido(models.Model):
     id_pedido = models.AutoField(primary_key=True)
+    codigo_operacion = models.UUIDField(null=True, blank=True, unique=True)
+    fecha_entrega = models.DateTimeField(null=True, blank=True)
 
 
     asignacion = models.ForeignKey(
@@ -181,6 +183,7 @@ class DetallePedido(models.Model):
     )
 
     cantidad = models.PositiveIntegerField()
+    precio_unitario = models.PositiveIntegerField(default=0)
     observaciones = models.CharField(max_length=255, blank=True)
     estado = models.CharField(max_length=20, default='PENDIENTE')
 

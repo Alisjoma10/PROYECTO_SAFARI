@@ -60,6 +60,7 @@ def inicio_pos(request):
         'ADMINISTRADOR': 'panel_administrador',
         'CAJERO': 'panel_cajero',
         'MESERO': 'panel_mesero',
+        'COCINA': 'panel_cocina',
     }
 
     destino = destinos.get(rol)
@@ -110,3 +111,8 @@ def panel_mesero(request):
 def cerrar_sesion(request):
     logout(request)
     return redirect('iniciar_sesion')
+
+
+@login_required(login_url='iniciar_sesion')
+def panel_cocina(request):
+    return mostrar_panel(request, 'COCINA', 'Cocina')

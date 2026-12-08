@@ -23,8 +23,8 @@ body {
     position: relative;
     flex-shrink: 0;
     height: var(--franja);
-    background: #485b16 url('franja_safari.png') repeat-x left center;
-    background-size: auto 48px;
+    background: #485b16 url('franja_safari.svg') no-repeat center;
+    background-size: cover;
 }
 
 .logo {

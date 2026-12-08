@@ -3,6 +3,7 @@ from zoneinfo import ZoneInfo
 
 from django.db import transaction
 from django.utils import timezone
+from usuarios.permisos import obtener_rol
 
 from operaciones.models import (
     JornadaGeneral,
@@ -113,8 +114,15 @@ def bloquear_jornada_general(crear=False):
             fecha=fecha
         ).first()
 
-    if not general or general.estado != 'ACTIVA':
+    if not general:
         return None
+
+    if general.estado != 'ACTIVA':
+        if not crear:
+            return None
+        general.estado = 'ACTIVA'
+        general.fecha_fin = None
+        general.save(update_fields=['estado', 'fecha_fin'])
 
     if timezone.now() >= hora_cierre(general.fecha):
         return None
@@ -122,20 +130,37 @@ def bloquear_jornada_general(crear=False):
     return general
 
 
-def incorporar_cajero(usuario):
+def iniciar_dia():
+    cerrar_jornadas_vencidas()
+    with transaction.atomic():
+        return bloquear_jornada_general(crear=True)
 
+
+def incorporar_cajero(usuario):
     cerrar_jornadas_vencidas()
 
     with transaction.atomic():
-
         general = bloquear_jornada_general(crear=True)
-
         if general is None:
             return None
 
         jornada, _ = Jornada.objects.get_or_create(
-            jornada_general=general,
-            usuario=usuario
+            jornada_general=general, usuario=usuario
         )
+        # Recuperar jornadas individuales cerradas por el comportamiento anterior.
+        if jornada.estado == 'CERRADA':
+            jornada.estado = 'ACTIVA'
+            jornada.fecha_fin = None
+            jornada.save(update_fields=['estado', 'fecha_fin'])
+
+        if not AsignacionPuntoVenta.objects.filter(jornada=jornada, estado='ACTIVA').exists():
+            # Mantener el ultimo POS asignado hasta que administracion lo cambie.
+            anterior = AsignacionPuntoVenta.objects.filter(
+                jornada__usuario=usuario
+            ).order_by('-fecha_inicio', '-pk').first()
+            rol = obtener_rol(usuario)
+            if (anterior and anterior.punto_venta.estado
+                    and (rol != 'MESERO' or anterior.punto_venta.tipo == 'RESTAURANTE')):
+                AsignacionPuntoVenta.objects.create(jornada=jornada, punto_venta=anterior.punto_venta)
 
         return jornada

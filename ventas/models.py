@@ -1,13 +1,14 @@
 from django.db import models
 from django.utils import timezone
 from operaciones.models import Caja, AsignacionPuntoVenta
-from usuarios.models import Trabajador
+from usuarios.models import Trabajador, Usuario
 from productos.models import Producto
 
 
 
 class Pago(models.Model):
     id_pago = models.AutoField(primary_key=True)
+    codigo_operacion = models.UUIDField(null=True, blank=True, unique=True)
 
 
     caja = models.ForeignKey(
@@ -37,12 +38,18 @@ class Pago(models.Model):
 
 class Venta(models.Model):
     id_venta = models.AutoField(primary_key=True)
+    codigo_operacion = models.UUIDField(null=True, blank=True, unique=True)
 
     asignacion = models.ForeignKey(
         AsignacionPuntoVenta,
         on_delete=models.PROTECT,
         db_column='id_asignacion'
     )
+    caja = models.ForeignKey(
+        Caja, on_delete=models.PROTECT, db_column='id_caja',
+        null=True, blank=True
+    )
+
     trabajador = models.ForeignKey(
         Trabajador,
         on_delete=models.PROTECT,
@@ -54,6 +61,7 @@ class Venta(models.Model):
 
     fecha = models.DateTimeField(default=timezone.now)
     total = models.PositiveIntegerField()
+    vuelto = models.PositiveIntegerField(default=0)
     tipo_venta = models.CharField(max_length=30)
     modalidad_pago = models.CharField(max_length=30)
     estado_pago = models.CharField(max_length=20)
@@ -89,6 +97,7 @@ class DetalleVenta(models.Model):
     cantidad = models.PositiveIntegerField()
     precio_unitario = models.PositiveIntegerField()
     subtotal = models.PositiveIntegerField()
+    autorizado_por = models.ForeignKey(Usuario, on_delete=models.PROTECT, null=True, blank=True, db_column="id_autorizador")
 
 
     class Meta:
