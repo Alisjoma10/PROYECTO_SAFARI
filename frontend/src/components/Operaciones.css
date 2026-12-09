@@ -1,0 +1,152 @@
+.pos-grid { display:grid; grid-template-columns:minmax(0, 2fr) minmax(320px, 1fr); gap:20px; align-items:start; }
+.pos-productos {grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); margin-top:16px; gap:12px;}
+.tarjeta-venta {text-align:left; color:inherit; font:inherit; padding:0; min-height:130px; width:100%;}
+.tarjeta-venta:hover:not(:disabled) {border:2px solid #60734c; box-shadow:0 3px 8px #30432c24;}
+.tarjeta-venta img {height:125px;}
+.tarjeta-venta h3 {font-size:16px;}
+.carro {margin-top:0; position:sticky; top:12px;}
+.carro > button {width:100%; margin-top:8px;}
+.linea-carro {padding:12px 0; border-bottom:1px solid #deded6;}
+.linea-carro .personal-acciones {margin-top:8px; flex-wrap:wrap;}
+.linea-carro input, .gestion-productos select, .gestion-productos input:not([type=checkbox]) {max-width:100%; padding:9px; border:1px solid #d5dbd1; border-radius:6px; font:inherit;}
+.linea-carro label {display:block; margin-top:8px;}
+.linea-carro input {display:block;width:100%;}
+.pago-linea {border:1px solid #deded6; padding:12px; border-radius:8px; margin:8px 0;}
+.ticket-digital {padding:12px; border:1px dashed #78866e; border-radius:8px; margin:10px 0; background:#fff; overflow-wrap:anywhere;}
+.mesas-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;}
+.mesa-card {margin:0; padding:14px;}
+.mesa-card button,.mesa-card select {display:block;width:100%;margin-top:8px;}
+.pestanas {justify-content:flex-start; margin:16px 0;}
+@media(max-width:1000px){.pos-grid{grid-template-columns:1fr}.carro{position:static}}
+@media print { .menu-lateral,.cabecera,.no-imprimir,button {display:none!important;} .sistema{display:block;} .contenido{padding:0;} body:has(.comprobante) .contenido > section > :not(.comprobante){display:none!important;} .comprobante{border:0;box-shadow:none;} }
+
+/* Venta y navegación táctil */
+.pos-productos { grid-template-columns: repeat(auto-fill,minmax(170px,1fr)); }
+.tarjeta-venta { min-height: 160px; }
+.tarjeta-venta:active:not(:disabled) { background: #e7ebdf; }
+.pos-productos .producto-contenido { gap: 6px; }
+.carro .personal-acciones button { min-width: 48px; min-height: 48px; }
+.carro { top: 104px; }
+@media(max-width:1000px){.carro{position:static}.pos-productos{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+
+
+/* POS: catálogo y panel de pago con desplazamientos independientes. */
+.pantalla-ventas .pos-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(350px, .72fr);
+  align-items: stretch;
+}
+.pos-catalogo { min-width: 0; }
+.pantalla-ventas .carro {
+  position: sticky;
+  top: calc(var(--alto-cabecera) + 12px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  max-height: calc(100dvh - var(--alto-cabecera) - 24px);
+  margin: 0;
+  padding: 18px;
+}
+.carro-encabezado { flex-shrink: 0; }
+.pantalla-ventas .carro-encabezado h2, .pantalla-ventas .carro-resumen h2 { margin: 0 0 12px; }
+.carro-contenido {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 2px 6px 8px 2px;
+  scrollbar-gutter: stable;
+}
+.carro-resumen {
+  flex-shrink: 0;
+  border-top: 1px solid var(--borde);
+  padding-top: 12px;
+  background: white;
+}
+.carro-resumen button { width: 100%; margin-top: 8px; }
+.carro-resumen .error { margin: 0 0 10px; max-height: 95px; overflow-y: auto; }
+.carro .resumen-pago { margin: 0 0 12px; color: #516049; }
+.carro .pago-linea { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.carro .pago-linea label { min-width: 0; overflow-wrap: anywhere; }
+.carro .pago-linea label:last-of-type { grid-column: 1 / -1; }
+.carro .producto-campos { min-width: 0; }
+
+/* En escritorio y pantallas táctiles grandes, solo se desplaza el catálogo
+   y, cuando es necesario, el interior del panel de pago. */
+@media (min-width: 1001px) and (min-height: 620px) {
+  .pantalla-ventas:not(:has(.comprobante)) {
+    height: calc(100dvh - var(--alto-cabecera) - 56px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pantalla-ventas > .encabezado-productos { flex-shrink: 0; }
+  .pantalla-ventas > .encabezado-productos p { margin: 4px 0 12px; }
+  .pantalla-ventas > .pos-grid { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .pos-catalogo { overflow-y: auto; overscroll-behavior-y: contain; min-height: 0; padding: 0 4px 4px 0; }
+  .pos-catalogo .filtros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pantalla-ventas .carro { height: 100%; max-height: 100%; }
+}
+
+/* En pantallas estrechas, el cobro usa un panel fijo completo. */
+@media (max-width: 1000px), (max-height: 619px) {
+  .pantalla-ventas .pos-grid { grid-template-columns: minmax(0, 1fr); }
+  .pantalla-ventas .carro:not(.carro-cobrando) { position: static; max-height: none; }
+  .pantalla-ventas .carro-cobrando {
+    position: fixed;
+    top: calc(var(--alto-cabecera) + 8px);
+    bottom: 8px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 560px;
+    margin-inline: auto;
+    height: calc(100dvh - var(--alto-cabecera) - 16px);
+    max-height: calc(100dvh - var(--alto-cabecera) - 16px);
+    z-index: 15;
+    box-shadow: 0 0 0 100vmax #18221688;
+  }
+  body:has(.carro-cobrando) { overflow: hidden; }
+}
+@media (max-width: 420px) {
+  .carro .pago-linea { grid-template-columns: minmax(0, 1fr); }
+  .pantalla-ventas .carro { padding: 12px; }
+}
+@media print {
+  .pantalla-ventas { height: auto !important; display: block !important; }
+  .pos-grid, .no-imprimir { display: none !important; }
+  .carro-cobrando { position: static !important; box-shadow: none !important; }
+}
+
+.cuentas-pendientes {justify-content:flex-start; flex-wrap:wrap;}
+.pestanas button {flex:1; min-height:48px;}
+
+/* Cobro: controles visibles y totales fijos, sin depender de un selector oculto. */
+.campos-cobro { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.formulario-cobro, .pagos { min-width: 0; width: 100%; }
+.formulario-cobro label, .autorizacion-precio label, .pagos label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; margin: 4px 0; }
+.pagos h3 { margin: 0 0 8px; }
+.pago-linea { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px; }
+.medios-pago { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.medios-pago button { min-width: 0; width: 100%; padding: 9px 5px !important; overflow-wrap: anywhere; }
+.pago-monto { margin: 0; }
+.monto-exacto { align-self: start; }
+.resumen-importes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin: 0 0 6px; }
+.resumen-importes small { width: 100%; color: #a52b2b; }
+.carro-resumen .resumen-importes { font-size: 16px; }
+.carro-resumen .resumen-importes strong { font-size: 18px; }
+.carro-cobrando .carro-contenido { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.carro-cobrando .carro-resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.carro-cobrando .carro-resumen > h2, .carro-cobrando .carro-resumen > .resumen-importes, .carro-cobrando .carro-resumen > p, .carro-cobrando .carro-resumen > .error, .carro-cobrando .carro-resumen > button[type=submit] { grid-column: 1 / -1; }
+.carro-cobrando .carro-resumen button { margin: 0; }
+.carro-cobrando .carro-resumen h2 { margin: 0 !important; }
+.autorizacion-precio { padding: 10px; border: 1px solid var(--borde); border-radius: 8px; margin: 8px 0; }
+/* Pantallas bajas: el panel completo ocupa el espacio visible bajo el encabezado. */
+@media (max-height: 750px) {
+  .pantalla-ventas .carro-cobrando { position: fixed; inset: calc(var(--alto-cabecera) + 6px) 12px 6px; width: auto; max-width: 640px; height: auto; max-height: none; margin-inline: auto; z-index: 15; box-shadow: 0 0 0 100vmax #18221688; padding: 12px; }
+  body:has(.carro-cobrando) { overflow: hidden; }
+  .carro-cobrando .carro-encabezado h2 { margin: 0 0 6px; font-size: 21px; }
+  .carro-cobrando .resumen-pago { margin: 0 0 5px; }
+}

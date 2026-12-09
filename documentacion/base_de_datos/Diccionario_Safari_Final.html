@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Diccionario de datos | POS Parque Safari</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#23342f;font:15px/1.5 system-ui,Arial,sans-serif}main{max-width:1440px;margin:auto;padding:32px 28px}header{background:#173f35;color:#fff;padding:34px;border-radius:12px}h1{margin:6px 0 8px;font-size:32px}h2{font-size:22px;margin:34px 0 12px;color:#173f35}h3{margin:0;color:#173f35;font-size:20px;overflow-wrap:anywhere}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.muted{color:#536760}header .muted{color:#d9e9e2}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric,section.entity,.note,nav{background:white;border:1px solid #d8e2dd;border-radius:9px;padding:18px}.metric strong{display:block;font-size:29px;color:#173f35}.metric span{font-size:13px;color:#536760}.navgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}nav h3{font-size:15px}nav ul{padding-left:18px;margin:7px 0}a{color:#216b53;text-decoration:underline;text-underline-offset:3px}section.entity{margin:16px 0 24px;scroll-margin-top:12px}.entitytop{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.tag{font-size:12px;color:#536760}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}th{background:#234d42;color:white;text-align:left;font-size:12px}th,td{padding:9px 10px;border:1px solid #d8e2dd;vertical-align:top}tbody tr:nth-child(even){background:#f4f8f6}td:nth-child(1),td:nth-child(2){font-family:Consolas,monospace;font-size:12px;white-space:nowrap}td:nth-child(3),td:nth-child(4){white-space:nowrap}.note{margin:16px 0;font-size:14px}.businessrule{border-left:3px solid #8db5a1;padding-left:12px;margin:15px 0 0;font-size:13px}.toplink{font-size:12px;display:inline-block;margin-top:14px}footer{font-size:12px;color:#536760;margin:28px 0}@media(max-width:600px){main{padding:16px}header{padding:20px}h1{font-size:25px}.summary{grid-template-columns:repeat(2,1fr)}.entitytop{display:block}}@media print{body{background:white;font-size:11px}main{max-width:none;padding:0}header,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}section.entity{break-inside:avoid;border:none;padding:0;margin:10px 0 20px}table{font-size:9px}th,td{padding:4px}td:nth-child(1),td:nth-child(2){font-size:9px;white-space:normal}.toplink{display:none}.tablewrap{overflow:visible}a{color:inherit;text-decoration:none}h2{break-after:avoid}nav{break-after:page}}
+.tablewrap table{min-width:850px}td:nth-child(8){min-width:210px}.entity p{margin:8px 0 12px}nav li{margin:3px 0}@media print{.tablewrap table{min-width:0}td:nth-child(8){min-width:0}section.entity{break-inside:auto}thead{display:table-header-group}tr{break-inside:avoid}.businessrule{break-inside:avoid}h3{break-after:avoid}}
+</style></head><body><main><header id="home"><div class="eyebrow">Evaluación 3 · Proyecto integrado</div><h1>Diccionario de datos</h1><div>POS Parque Safari · Esquema <strong>pos_safari_rev_final</strong></div><p class="muted">Versión final · 8 de diciembre de 2026 · MySQL y Django</p></header><div class="summary">
+<div class="metric"><strong>26</strong><span>Tablas de negocio</span></div>
+<div class="metric"><strong>9</strong><span>Tablas internas de Django</span></div>
+<div class="metric"><strong>189</strong><span>Atributos</span></div>
+<div class="metric"><strong>46</strong><span>Claves foráneas (campos)</span></div>
+</div><div class="note"><strong>Alcance y nomenclatura</strong><p>Este diccionario describe la estructura de las 35 tablas del sistema POS Parque Safari. Se organiza por módulo e incluye los atributos, tipos de datos, nulabilidad, claves, referencias y finalidad de cada campo. Se utilizó el reporte de ingeniería inversa del esquema pos_safari_rev_final y se complementó con las definiciones CREATE TABLE del respaldo SQL entregado para esta versión. Se conservaron las descripciones del diccionario anterior cuando siguen siendo aplicables.</p><p><strong>PK:</strong> clave primaria; <strong>FK:</strong> clave foránea; <strong>UQ:</strong> restricción de unicidad individual; <strong>AI:</strong> autoincremento. «—» indica que no se declara un valor explícito o que la propiedad no corresponde. «NULL» indica un valor predeterminado nulo. Los tipos mantienen la nomenclatura de Workbench y se complementan con UNSIGNED cuando el SQL lo declara. Las restricciones compuestas y CHECK se indican por tabla. Las descripciones funcionales explican la finalidad de los datos y no certifican el comportamiento del código. No se incluyen registros de usuarios, sesiones ni ventas.</p></div><h2>Índice de tablas</h2><nav><div class="navgroups">
+<div><h3>Usuarios y seguridad (4)</h3><ul><li><a href="#usuario">usuario</a></li><li><a href="#rol">rol</a></li><li><a href="#usuario_rol">usuario_rol</a></li><li><a href="#trabajador">trabajador</a></li></ul></div>
+<div><h3>Operaciones (6)</h3><ul><li><a href="#jornada_general">jornada_general</a></li><li><a href="#jornada">jornada</a></li><li><a href="#punto_venta">punto_venta</a></li><li><a href="#asignacion_punto_venta">asignacion_punto_venta</a></li><li><a href="#caja">caja</a></li><li><a href="#movimiento_caja">movimiento_caja</a></li></ul></div>
+<div><h3>Productos (5)</h3><ul><li><a href="#categoria">categoria</a></li><li><a href="#atraccion">atraccion</a></li><li><a href="#producto">producto</a></li><li><a href="#menu">menu</a></li><li><a href="#menu_producto">menu_producto</a></li></ul></div>
+<div><h3>Ventas y pagos (4)</h3><ul><li><a href="#venta">venta</a></li><li><a href="#detalle_venta">detalle_venta</a></li><li><a href="#pago">pago</a></li><li><a href="#aplicacion_pago">aplicacion_pago</a></li></ul></div>
+<div><h3>Restaurante (6)</h3><ul><li><a href="#mesa">mesa</a></li><li><a href="#atencion_mesa">atencion_mesa</a></li><li><a href="#ocupacion_mesa">ocupacion_mesa</a></li><li><a href="#pedido">pedido</a></li><li><a href="#detalle_pedido">detalle_pedido</a></li><li><a href="#orden_preparacion">orden_preparacion</a></li></ul></div>
+<div><h3>Boletería (1)</h3><ul><li><a href="#ticket_atraccion">ticket_atraccion</a></li></ul></div>
+<div><h3>Django interno (9)</h3><ul><li><a href="#auth_group">auth_group</a></li><li><a href="#auth_group_permissions">auth_group_permissions</a></li><li><a href="#auth_permission">auth_permission</a></li><li><a href="#django_admin_log">django_admin_log</a></li><li><a href="#django_content_type">django_content_type</a></li><li><a href="#django_migrations">django_migrations</a></li><li><a href="#django_session">django_session</a></li><li><a href="#usuario_groups">usuario_groups</a></li><li><a href="#usuario_user_permissions">usuario_user_permissions</a></li></ul></div>
+</div></nav>
+<h2>Usuarios y seguridad</h2>
+<section class="entity" id="usuario"><div class="entitytop"><h3>usuario</h3><span class="tag">8 atributos · PK: id_usuario</span></div><p>Cuentas de acceso al sistema POS y datos de autenticación.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>last_login</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora del último inicio de sesión; nulo si no ha iniciado.</td></tr><tr><td>is_superuser</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de privilegios de superusuario de Django.</td></tr><tr><td>id_usuario</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la cuenta de usuario.</td></tr><tr><td>nombre</td><td>VARCHAR(150)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre del usuario.</td></tr><tr><td>correo</td><td>VARCHAR(254)</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>Correo electrónico único utilizado para iniciar sesión.</td></tr><tr><td>contrasena_hash</td><td>VARCHAR(128)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Hash de contraseña codificado por Django; no contiene la contraseña en texto plano.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de cuenta activa o inactiva (is_active en Django).</td></tr><tr><td>is_staff</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de acceso al panel administrativo de Django.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> El correo identifica la cuenta y el campo contrasena_hash almacena su hash. Los roles se relacionan mediante usuario_rol.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="rol"><div class="entitytop"><h3>rol</h3><span class="tag">3 atributos · PK: id_rol</span></div><p>Perfiles funcionales de acceso al sistema.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_rol</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del rol.</td></tr><tr><td>nombre</td><td>VARCHAR(100)</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>Nombre único del rol, por ejemplo ADMINISTRADOR, CAJERO o MESERO.</td></tr><tr><td>descripcion</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Descripción de las responsabilidades del rol.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Los perfiles registrados en el respaldo definitivo son administrador, cajero y garzón (MESERO). La tabla permite almacenar los nombres y las descripciones de los roles.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="usuario_rol"><div class="entitytop"><h3>usuario_rol</h3><span class="tag">2 atributos · PK: id_usuario + id_rol</span></div><p>Asocia cada usuario con su rol de negocio.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_rol</td><td>INT</td><td>No</td><td>PK · FK</td><td>rol.id_rol</td><td>—</td><td>—</td><td>Rol de negocio asignado; parte de la PK compuesta.</td></tr><tr><td>id_usuario</td><td>INT</td><td>No</td><td>PK · FK · UQ</td><td>usuario.id_usuario</td><td>—</td><td>—</td><td>Usuario al que se asigna el rol; parte de la PK compuesta.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> La clave primaria está compuesta por id_rol e id_usuario. La restricción de unicidad de id_usuario impide asignar más de un rol de negocio al mismo usuario.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="trabajador"><div class="entitytop"><h3>trabajador</h3><span class="tag">5 atributos · PK: id_trabajador</span></div><p>Identifica trabajadores del parque, tengan o no una cuenta de acceso.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_trabajador</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador interno del trabajador.</td></tr><tr><td>identificacion</td><td>VARCHAR(12)</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>RUT chileno normalizado y único.</td></tr><tr><td>nombre</td><td>VARCHAR(150)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre del trabajador.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de trabajador activo o inactivo.</td></tr><tr><td>id_usuario</td><td>INT</td><td>Sí</td><td>FK · UQ</td><td>usuario.id_usuario</td><td>NULL</td><td>—</td><td>Cuenta de usuario asociada, si existe; referencia única.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> La identificación es única. Un trabajador puede existir sin cuenta de acceso; cuando existe, la referencia a usuario es única.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<h2>Operaciones</h2>
+<section class="entity" id="jornada_general"><div class="entitytop"><h3>jornada_general</h3><span class="tag">5 atributos · PK: id_jornada_general</span></div><p>Registra la jornada diaria general del parque y agrupa las jornadas individuales.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_jornada_general</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la jornada general diaria.</td></tr><tr><td>fecha</td><td>DATE</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>Fecha de operación del parque; identifica el día de trabajo.</td></tr><tr><td>fecha_inicio</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de apertura de la jornada general.</td></tr><tr><td>fecha_fin</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de cierre; nulo mientras permanezca abierta.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Estado de la jornada general, por ejemplo ACTIVA.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Agrupa las jornadas individuales de un día. La fecha es única, lo que evita duplicar la jornada general para un mismo día.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="jornada"><div class="entitytop"><h3>jornada</h3><span class="tag">6 atributos · PK: id_jornada</span></div><p>Registra el período de trabajo de un usuario.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_jornada</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la jornada.</td></tr><tr><td>fecha_inicio</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de inicio de la jornada.</td></tr><tr><td>fecha_fin</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de término; nulo mientras no finalice.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación de la jornada, por ejemplo ACTIVA.</td></tr><tr><td>id_usuario</td><td>INT</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>—</td><td>—</td><td>Usuario que realiza la jornada.</td></tr><tr><td>id_jornada_general</td><td>INT</td><td>Sí</td><td>FK</td><td>jornada_general.id_jornada_general</td><td>NULL</td><td>—</td><td>Jornada general a la que pertenece el período de trabajo individual; el esquema admite nulos.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Relaciona al usuario con la jornada general. La combinación de jornada general y usuario es única. El vínculo a jornada general admite nulos.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> Unicidad compuesta: id_jornada_general, id_usuario.</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="punto_venta"><div class="entitytop"><h3>punto_venta</h3><span class="tag">4 atributos · PK: id_punto_venta</span></div><p>Identifica los puntos de venta del parque.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_punto_venta</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del punto de venta.</td></tr><tr><td>nombre</td><td>VARCHAR(100)</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>Nombre único que identifica al punto de venta.</td></tr><tr><td>tipo</td><td>VARCHAR(50)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Tipo admitido: RESTAURANTE, COMIDA_RAPIDA, ATRACCIONES o TIENDA.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de punto de venta activo o inactivo.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> La restricción SQL admite cuatro tipos: RESTAURANTE, COMIDA_RAPIDA, ATRACCIONES y TIENDA. El nombre del punto de venta es único. En el respaldo, Master Zoo y Mc Safari son puntos de venta separados.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (tipo in ('RESTAURANTE','COMIDA_RAPIDA','ATRACCIONES','TIENDA')).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="asignacion_punto_venta"><div class="entitytop"><h3>asignacion_punto_venta</h3><span class="tag">6 atributos · PK: id_asignacion</span></div><p>Historial de asignaciones y rotaciones durante una jornada.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_asignacion</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la asignación.</td></tr><tr><td>fecha_inicio</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de inicio de la asignación.</td></tr><tr><td>fecha_fin</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de término; nulo mientras no se cierre.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación de la asignación, por ejemplo ACTIVA.</td></tr><tr><td>id_jornada</td><td>INT</td><td>No</td><td>FK</td><td>jornada.id_jornada</td><td>—</td><td>—</td><td>Jornada durante la cual se realiza la asignación.</td></tr><tr><td>id_punto_venta</td><td>INT</td><td>No</td><td>FK</td><td>punto_venta.id_punto_venta</td><td>—</td><td>—</td><td>Punto de venta al que se asigna el usuario.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Relaciona una jornada individual con un punto de venta y conserva las fechas de inicio y término. La estructura permite conservar el historial de asignaciones; las reglas de reasignación corresponden a la aplicación.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="caja"><div class="entitytop"><h3>caja</h3><span class="tag">8 atributos · PK: id_caja</span></div><p>Registra la apertura y el cierre de cada caja individual de un cajero.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_caja</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la caja.</td></tr><tr><td>monto_inicial</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Monto inicial de apertura, en CLP.</td></tr><tr><td>monto_final</td><td>INT UNSIGNED</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Monto final registrado al cierre, en CLP; puede ser nulo.</td></tr><tr><td>fecha_apertura</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de apertura.</td></tr><tr><td>fecha_cierre</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de cierre; nulo si no se ha cerrado.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación de la caja, por ejemplo ABIERTA.</td></tr><tr><td>id_jornada</td><td>INT</td><td>No</td><td>FK</td><td>jornada.id_jornada</td><td>—</td><td>—</td><td>Jornada individual del cajero responsable de la caja. Una jornada puede tener varias cajas sucesivas.</td></tr><tr><td>tipo_cierre</td><td>VARCHAR(12)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indica cómo se realizó el cierre de caja (manual o automático); puede quedar vacío antes del cierre.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Cada caja pertenece a una jornada individual, a través de la cual se identifica al usuario. La clave foránea no es única, por lo que la estructura admite varias cajas por jornada. Los montos se expresan en CLP sin decimales.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (monto_inicial &gt;= 0). CHECK: (monto_final &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="movimiento_caja"><div class="entitytop"><h3>movimiento_caja</h3><span class="tag">7 atributos · PK: id_movimiento</span></div><p>Registra movimientos monetarios asociados a una caja.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_movimiento</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del movimiento de caja.</td></tr><tr><td>tipo_movimiento</td><td>VARCHAR(30)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Clasificación del movimiento, como ingreso o egreso.</td></tr><tr><td>monto</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Monto del movimiento en CLP, sin signo negativo.</td></tr><tr><td>fecha</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora del movimiento.</td></tr><tr><td>descripcion</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Detalle o motivo del movimiento.</td></tr><tr><td>id_caja</td><td>INT</td><td>No</td><td>FK</td><td>caja.id_caja</td><td>—</td><td>—</td><td>Caja a la que corresponde el movimiento.</td></tr><tr><td>id_pago</td><td>INT</td><td>Sí</td><td>FK · UQ</td><td>pago.id_pago</td><td>NULL</td><td>—</td><td>Pago asociado, si corresponde; referencia única.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Cada movimiento pertenece a una caja determinada. El vínculo con el pago es opcional y único. Los movimientos permiten controlar los importes de la caja.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (monto &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<h2>Productos</h2>
+<section class="entity" id="categoria"><div class="entitytop"><h3>categoria</h3><span class="tag">5 atributos · PK: id_categoria</span></div><p>Clasifica los productos del catálogo.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_categoria</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la categoría.</td></tr><tr><td>nombre</td><td>VARCHAR(100)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre de la categoría.</td></tr><tr><td>descripcion</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Descripción de la clasificación.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de categoría activa o inactiva.</td></tr><tr><td>tipo</td><td>VARCHAR(50)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Tipo admitido: RESTAURANTE, COMIDA_RAPIDA, ATRACCIONES o TIENDA.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> La restricción SQL admite los tipos RESTAURANTE, COMIDA_RAPIDA, ATRACCIONES y TIENDA, que permiten clasificar los productos según el tipo de punto de venta.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (tipo in ('RESTAURANTE','COMIDA_RAPIDA','ATRACCIONES','TIENDA')).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="atraccion"><div class="entitytop"><h3>atraccion</h3><span class="tag">4 atributos · PK: id_atraccion</span></div><p>Catálogo de atracciones del parque.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_atraccion</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la atracción.</td></tr><tr><td>nombre</td><td>VARCHAR(100)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre de la atracción.</td></tr><tr><td>descripcion</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Descripción de la atracción.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de atracción activa o inactiva.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Las entradas comercializables se representan mediante productos asociados a una atracción. La tabla registra el nombre, descripción y estado de cada atracción.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="producto"><div class="entitytop"><h3>producto</h3><span class="tag">9 atributos · PK: id_producto</span></div><p>Catálogo de productos y entradas comercializables.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_producto</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del producto.</td></tr><tr><td>nombre</td><td>VARCHAR(150)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre comercial del producto.</td></tr><tr><td>descripcion</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Descripción del producto.</td></tr><tr><td>precio</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Precio vigente en CLP.</td></tr><tr><td>imagen</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Ruta o referencia de imagen para el menú visual; puede estar vacía.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de producto activo o inactivo.</td></tr><tr><td>id_atraccion</td><td>INT</td><td>Sí</td><td>FK</td><td>atraccion.id_atraccion</td><td>NULL</td><td>—</td><td>Atracción vinculada, cuando el producto representa una entrada.</td></tr><tr><td>id_categoria</td><td>INT</td><td>No</td><td>FK</td><td>categoria.id_categoria</td><td>—</td><td>—</td><td>Categoría a la que pertenece el producto.</td></tr><tr><td>requiere_preparacion</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indica si el producto requiere preparación antes de su entrega.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> El precio se expresa en pesos chilenos enteros. La imagen es una referencia de texto. El indicador requiere_preparacion distingue los productos que requieren preparación.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (precio &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="menu"><div class="entitytop"><h3>menu</h3><span class="tag">5 atributos · PK: id_menu</span></div><p>Define el catálogo de un punto de venta.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_menu</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del menú.</td></tr><tr><td>nombre</td><td>VARCHAR(100)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre del menú.</td></tr><tr><td>descripcion</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Descripción del menú.</td></tr><tr><td>estado</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicador de menú activo o inactivo.</td></tr><tr><td>id_punto_venta</td><td>INT</td><td>No</td><td>FK</td><td>punto_venta.id_punto_venta</td><td>—</td><td>—</td><td>Punto de venta al que corresponde el menú.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Cada menú pertenece a un punto de venta. En el respaldo definitivo, Master Zoo está asociado al POS de restaurante y Mc Safari al POS de comida rápida.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="menu_producto"><div class="entitytop"><h3>menu_producto</h3><span class="tag">2 atributos · PK: id_menu + id_producto</span></div><p>Relaciona los productos con los menús en que se ofrecen.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_menu</td><td>INT</td><td>No</td><td>PK · FK</td><td>menu.id_menu</td><td>—</td><td>—</td><td>Menú al que se incorpora el producto; parte de la PK compuesta.</td></tr><tr><td>id_producto</td><td>INT</td><td>No</td><td>PK · FK</td><td>producto.id_producto</td><td>—</td><td>—</td><td>Producto incluido en el menú; parte de la PK compuesta.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> La clave primaria compuesta evita repetir la combinación de menú y producto.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<h2>Ventas y pagos</h2>
+<section class="entity" id="venta"><div class="entitytop"><h3>venta</h3><span class="tag">12 atributos · PK: id_venta</span></div><p>Registra operaciones comerciales y su situación de pago.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_venta</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la venta.</td></tr><tr><td>fecha</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de registro de la venta.</td></tr><tr><td>total</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Monto total de la venta en CLP.</td></tr><tr><td>tipo_venta</td><td>VARCHAR(30)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Clasificación comercial, por ejemplo NORMAL o CONSUMO_INTERNO.</td></tr><tr><td>modalidad_pago</td><td>VARCHAR(30)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Modalidad de pago de la venta, inmediato o a fin de mes según corresponda.</td></tr><tr><td>estado_pago</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Estado del pago o saldo pendiente de la venta.</td></tr><tr><td>estado_venta</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Estado comercial de la venta.</td></tr><tr><td>id_asignacion</td><td>INT</td><td>No</td><td>FK</td><td>asignacion_punto_venta.id_asignacion</td><td>—</td><td>—</td><td>Asignación bajo la que se registra la venta.</td></tr><tr><td>id_trabajador</td><td>INT</td><td>Sí</td><td>FK</td><td>trabajador.id_trabajador</td><td>NULL</td><td>—</td><td>Trabajador que realiza consumo interno, si corresponde.</td></tr><tr><td>vuelto</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Monto de vuelto entregado al cliente, en CLP.</td></tr><tr><td>codigo_operacion</td><td>CHAR(32)</td><td>Sí</td><td>UQ</td><td>—</td><td>NULL</td><td>—</td><td>Identificador de operación utilizado para evitar ventas duplicadas al repetir una solicitud; admite nulos.</td></tr><tr><td>id_caja</td><td>INT</td><td>Sí</td><td>FK</td><td>caja.id_caja</td><td>NULL</td><td>—</td><td>Caja individual en la que se registra la venta; el esquema admite nulos.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> La asignación permite identificar el punto de venta y el usuario a través de la jornada; la caja identifica la apertura asociada, cuando corresponde. El trabajador asociado permite identificar consumos internos. Los importes se expresan en CLP sin decimales.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (total &gt;= 0). CHECK: (vuelto &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="detalle_venta"><div class="entitytop"><h3>detalle_venta</h3><span class="tag">7 atributos · PK: id_detalle_venta</span></div><p>Registra productos, cantidades y precios históricos de una venta.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_detalle_venta</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del detalle de venta.</td></tr><tr><td>cantidad</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Cantidad vendida del producto.</td></tr><tr><td>precio_unitario</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Precio unitario aplicado al vender, en CLP.</td></tr><tr><td>subtotal</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Importe de la línea (cantidad por precio unitario), en CLP.</td></tr><tr><td>id_producto</td><td>INT</td><td>No</td><td>FK</td><td>producto.id_producto</td><td>—</td><td>—</td><td>Producto vendido.</td></tr><tr><td>id_venta</td><td>INT</td><td>No</td><td>FK</td><td>venta.id_venta</td><td>—</td><td>—</td><td>Venta a la que pertenece el detalle.</td></tr><tr><td>id_autorizador</td><td>INT</td><td>Sí</td><td>FK</td><td>usuario.id_usuario</td><td>NULL</td><td>—</td><td>Usuario que autorizó el precio especial de la línea, si corresponde.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Conserva el precio aplicado y el subtotal. El campo id_autorizador permite identificar al usuario que autorizó un precio especial, cuando corresponde.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (cantidad &gt;= 0). CHECK: (precio_unitario &gt;= 0). CHECK: (subtotal &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="pago"><div class="entitytop"><h3>pago</h3><span class="tag">8 atributos · PK: id_pago</span></div><p>Registra los pagos recibidos y su medio de pago.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_pago</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del pago.</td></tr><tr><td>fecha</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora en que se registra el pago.</td></tr><tr><td>monto</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Monto del pago registrado, en CLP.</td></tr><tr><td>medio_pago</td><td>VARCHAR(30)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Medio de pago: efectivo, débito, crédito o transferencia.</td></tr><tr><td>codigo_autorizacion</td><td>VARCHAR(50)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Código de autorización electrónica para trazabilidad; puede ser texto vacío.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación administrativa del pago.</td></tr><tr><td>id_caja</td><td>INT</td><td>Sí</td><td>FK</td><td>caja.id_caja</td><td>NULL</td><td>—</td><td>Caja que registra el pago, si corresponde.</td></tr><tr><td>codigo_operacion</td><td>CHAR(32)</td><td>Sí</td><td>UQ</td><td>—</td><td>NULL</td><td>—</td><td>Identificador de operación utilizado para evitar registros duplicados al repetir una solicitud; admite nulos.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Registra el medio de pago y un código de autorización externo cuando corresponde. La distribución de los montos entre ventas se registra en aplicacion_pago.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (monto &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="aplicacion_pago"><div class="entitytop"><h3>aplicacion_pago</h3><span class="tag">4 atributos · PK: id_aplicacion</span></div><p>Distribuye los montos de los pagos entre las ventas correspondientes.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_aplicacion</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la aplicación del pago.</td></tr><tr><td>monto_aplicado</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Monto del pago asignado a la venta, en CLP.</td></tr><tr><td>id_pago</td><td>INT</td><td>No</td><td>FK</td><td>pago.id_pago</td><td>—</td><td>—</td><td>Pago del que provienen los fondos.</td></tr><tr><td>id_venta</td><td>INT</td><td>No</td><td>FK</td><td>venta.id_venta</td><td>—</td><td>—</td><td>Venta cuyo saldo se cubre total o parcialmente.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Relaciona los pagos con las ventas y registra el monto aplicado a cada una, permitiendo representar pagos mixtos o pagos distribuidos entre varias ventas.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (monto_aplicado &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<h2>Restaurante</h2>
+<section class="entity" id="mesa"><div class="entitytop"><h3>mesa</h3><span class="tag">6 atributos · PK: id_mesa</span></div><p>Identifica las mesas físicas de un punto de venta.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_mesa</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la mesa.</td></tr><tr><td>identificador</td><td>VARCHAR(30)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre o código visible de la mesa.</td></tr><tr><td>capacidad</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Cantidad de personas que admite la mesa.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Estado de ocupación de la mesa, por ejemplo disponible u ocupada.</td></tr><tr><td>id_punto_venta</td><td>INT</td><td>No</td><td>FK</td><td>punto_venta.id_punto_venta</td><td>—</td><td>—</td><td>Punto de venta al que pertenece la mesa.</td></tr><tr><td>habilitada</td><td>TINYINT(1)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indica si la mesa está habilitada para ser utilizada (1) o deshabilitada (0), independientemente de su ocupación.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> El estado indica la situación de ocupación de la mesa. El nuevo campo habilitada permite distinguir si está disponible para ser utilizada en la operación, independientemente de su estado de ocupación.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (capacidad &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="atencion_mesa"><div class="entitytop"><h3>atencion_mesa</h3><span class="tag">5 atributos · PK: id_atencion</span></div><p>Agrupa la atención de un grupo de clientes, independiente de sus cambios de mesa.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_atencion</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la atención.</td></tr><tr><td>fecha_inicio</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de inicio de la atención.</td></tr><tr><td>fecha_fin</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de cierre; nulo si no ha finalizado.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación de la atención, por ejemplo ABIERTA.</td></tr><tr><td>id_usuario</td><td>INT</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>—</td><td>—</td><td>Usuario que registra la atención.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Agrupa los pedidos asociados a una atención. La relación con ocupacion_mesa permite conservar la atención al cambiar de mesa y la relación con pedido permite agrupar consumos.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="ocupacion_mesa"><div class="entitytop"><h3>ocupacion_mesa</h3><span class="tag">5 atributos · PK: id_ocupacion</span></div><p>Registra el historial de mesas ocupadas durante una atención.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_ocupacion</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la ocupación.</td></tr><tr><td>fecha_inicio</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de inicio de ocupación.</td></tr><tr><td>fecha_fin</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de término; nulo mientras siga vigente.</td></tr><tr><td>id_atencion</td><td>INT</td><td>No</td><td>FK</td><td>atencion_mesa.id_atencion</td><td>—</td><td>—</td><td>Atención del grupo que ocupa la mesa.</td></tr><tr><td>id_mesa</td><td>INT</td><td>No</td><td>FK</td><td>mesa.id_mesa</td><td>—</td><td>—</td><td>Mesa física ocupada.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Registra el intervalo durante el cual una atención ocupa una mesa. Permite conservar el historial de traslados sin cambiar la identidad de la atención.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="pedido"><div class="entitytop"><h3>pedido</h3><span class="tag">11 atributos · PK: id_pedido</span></div><p>Registra pedidos para servir o llevar, en caja o mediante garzón.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_pedido</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del pedido.</td></tr><tr><td>fecha</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de registro del pedido.</td></tr><tr><td>tipo_consumo</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Modalidad de consumo: PARA_SERVIR o PARA_LLEVAR.</td></tr><tr><td>tipo_atencion</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Origen de la atención: CAJA o GARZON.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación del pedido, por ejemplo PENDIENTE.</td></tr><tr><td>observaciones</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Observaciones generales del pedido; puede ser texto vacío.</td></tr><tr><td>id_asignacion</td><td>INT</td><td>No</td><td>FK</td><td>asignacion_punto_venta.id_asignacion</td><td>—</td><td>—</td><td>Asignación del usuario que registra el pedido.</td></tr><tr><td>id_atencion</td><td>INT</td><td>Sí</td><td>FK</td><td>atencion_mesa.id_atencion</td><td>NULL</td><td>—</td><td>Atención de mesa asociada, cuando corresponda.</td></tr><tr><td>id_venta</td><td>INT</td><td>Sí</td><td>FK</td><td>venta.id_venta</td><td>NULL</td><td>—</td><td>Venta asociada al cobro del pedido; varios pedidos pueden vincularse a la misma venta.</td></tr><tr><td>codigo_operacion</td><td>CHAR(32)</td><td>Sí</td><td>UQ</td><td>—</td><td>NULL</td><td>—</td><td>Identificador de operación utilizado para evitar pedidos duplicados al repetir una solicitud; admite nulos.</td></tr><tr><td>fecha_entrega</td><td>DATETIME(6)</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Fecha y hora de entrega del pedido; nulo si no se ha entregado.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Distingue el consumo para servir o llevar y la atención por caja o garzón. La relación con la atención permite agrupar varios pedidos; la relación con venta registra su vínculo comercial. La fecha de entrega conserva el momento de entrega cuando se informa.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="detalle_pedido"><div class="entitytop"><h3>detalle_pedido</h3><span class="tag">8 atributos · PK: id_detalle_pedido</span></div><p>Registra productos y cantidades de un pedido y su relación con la preparación.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_detalle_pedido</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del detalle del pedido.</td></tr><tr><td>cantidad</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Cantidad solicitada del producto.</td></tr><tr><td>observaciones</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Indicaciones particulares para preparar el producto.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación del detalle, por ejemplo PENDIENTE.</td></tr><tr><td>id_producto</td><td>INT</td><td>No</td><td>FK</td><td>producto.id_producto</td><td>—</td><td>—</td><td>Producto solicitado.</td></tr><tr><td>id_orden_preparacion</td><td>INT</td><td>Sí</td><td>FK</td><td>orden_preparacion.id_orden</td><td>NULL</td><td>—</td><td>Orden de preparación asociada, si ya fue asignada.</td></tr><tr><td>id_pedido</td><td>INT</td><td>No</td><td>FK</td><td>pedido.id_pedido</td><td>—</td><td>—</td><td>Pedido al que pertenece el detalle.</td></tr><tr><td>precio_unitario</td><td>INT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Precio unitario del producto al registrar el pedido, en pesos chilenos (CLP).</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Conserva cantidad, precio y observaciones del producto solicitado. El vínculo con una orden de preparación es opcional.</div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (cantidad &gt;= 0). CHECK: (precio_unitario &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="orden_preparacion"><div class="entitytop"><h3>orden_preparacion</h3><span class="tag">5 atributos · PK: id_orden</span></div><p>Agrupa la preparación de productos de un pedido según su destino.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_orden</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la orden de preparación.</td></tr><tr><td>destino</td><td>VARCHAR(50)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Área o estación a la que se dirige la orden.</td></tr><tr><td>fecha_envio</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de envío a preparación.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Situación de la orden, por ejemplo PENDIENTE.</td></tr><tr><td>id_pedido</td><td>INT</td><td>No</td><td>FK</td><td>pedido.id_pedido</td><td>—</td><td>—</td><td>Pedido que origina la orden de preparación.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Registra órdenes destinadas a sectores de preparación, como cocina o barra. Conserva el estado de la orden sin exigir la existencia de un perfil de usuario de cocina.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<h2>Boletería</h2>
+<section class="entity" id="ticket_atraccion"><div class="entitytop"><h3>ticket_atraccion</h3><span class="tag">6 atributos · PK: id_ticket</span></div><p>Registra tickets individuales emitidos o anulados administrativamente.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id_ticket</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del ticket individual.</td></tr><tr><td>codigo</td><td>VARCHAR(50)</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>Código único que identifica el ticket emitido.</td></tr><tr><td>fecha_emision</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de emisión.</td></tr><tr><td>estado</td><td>VARCHAR(20)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Estado administrativo: EMITIDO o ANULADO; no registra uso físico.</td></tr><tr><td>id_atraccion</td><td>INT</td><td>No</td><td>FK</td><td>atraccion.id_atraccion</td><td>—</td><td>—</td><td>Atracción a la que corresponde el ticket.</td></tr><tr><td>id_detalle_venta</td><td>INT</td><td>No</td><td>FK</td><td>detalle_venta.id_detalle_venta</td><td>—</td><td>—</td><td>Detalle de venta que origina el ticket.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Consideraciones de implementación:</strong> Relaciona cada ticket con la atracción y el detalle de venta. Registra un código propio, la fecha de emisión y el estado.</div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<h2>Django interno</h2>
+<section class="entity" id="auth_group"><div class="entitytop"><h3>auth_group</h3><span class="tag">2 atributos · PK: id</span></div><p>Grupos de permisos del sistema de autenticación de Django.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador interno del grupo.</td></tr><tr><td>name</td><td>VARCHAR(150)</td><td>No</td><td>UQ</td><td>—</td><td>—</td><td>—</td><td>Nombre único del grupo de permisos.</td></tr></tbody></table></div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="auth_group_permissions"><div class="entitytop"><h3>auth_group_permissions</h3><span class="tag">3 atributos · PK: id</span></div><p>Vincula los grupos de Django con sus permisos.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>BIGINT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la asociación.</td></tr><tr><td>group_id</td><td>INT</td><td>No</td><td>FK</td><td>auth_group.id</td><td>—</td><td>—</td><td>Grupo al que se concede el permiso.</td></tr><tr><td>permission_id</td><td>INT</td><td>No</td><td>FK</td><td>auth_permission.id</td><td>—</td><td>—</td><td>Permiso asociado al grupo.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> Unicidad compuesta: group_id, permission_id.</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="auth_permission"><div class="entitytop"><h3>auth_permission</h3><span class="tag">4 atributos · PK: id</span></div><p>Permisos disponibles sobre los modelos de Django.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador interno del permiso.</td></tr><tr><td>name</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre legible del permiso.</td></tr><tr><td>content_type_id</td><td>INT</td><td>No</td><td>FK</td><td>django_content_type.id</td><td>—</td><td>—</td><td>Tipo de contenido o modelo al que pertenece.</td></tr><tr><td>codename</td><td>VARCHAR(100)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Código del permiso, por ejemplo add_producto.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> Unicidad compuesta: content_type_id, codename.</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="django_admin_log"><div class="entitytop"><h3>django_admin_log</h3><span class="tag">8 atributos · PK: id</span></div><p>Historial de acciones realizadas mediante el panel administrativo.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del registro de auditoría.</td></tr><tr><td>action_time</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de la acción.</td></tr><tr><td>object_id</td><td>LONGTEXT</td><td>Sí</td><td>—</td><td>—</td><td>NULL</td><td>—</td><td>Identificador textual del objeto afectado; puede ser nulo.</td></tr><tr><td>object_repr</td><td>VARCHAR(200)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Representación legible del objeto afectado.</td></tr><tr><td>action_flag</td><td>SMALLINT UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Código de la acción administrativa.</td></tr><tr><td>change_message</td><td>LONGTEXT</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Descripción o detalle del cambio.</td></tr><tr><td>content_type_id</td><td>INT</td><td>Sí</td><td>FK</td><td>django_content_type.id</td><td>NULL</td><td>—</td><td>Modelo del objeto afectado, si está disponible.</td></tr><tr><td>user_id</td><td>INT</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>—</td><td>—</td><td>Usuario que realizó la acción.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> CHECK: (action_flag &gt;= 0).</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="django_content_type"><div class="entitytop"><h3>django_content_type</h3><span class="tag">3 atributos · PK: id</span></div><p>Identifica modelos registrados en Django.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>INT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador interno del tipo de contenido.</td></tr><tr><td>app_label</td><td>VARCHAR(100)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Etiqueta de la aplicación Django.</td></tr><tr><td>model</td><td>VARCHAR(100)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre del modelo registrado.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> Unicidad compuesta: app_label, model.</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="django_migrations"><div class="entitytop"><h3>django_migrations</h3><span class="tag">4 atributos · PK: id</span></div><p>Registra las migraciones aplicadas a la base de datos.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>BIGINT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador del registro de migración.</td></tr><tr><td>app</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Aplicación a la que corresponde la migración.</td></tr><tr><td>name</td><td>VARCHAR(255)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nombre del archivo o identificador de migración.</td></tr><tr><td>applied</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de aplicación de la migración.</td></tr></tbody></table></div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="django_session"><div class="entitytop"><h3>django_session</h3><span class="tag">3 atributos · PK: session_key</span></div><p>Almacena sesiones de usuarios y su vencimiento.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>session_key</td><td>VARCHAR(40)</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>—</td><td>Clave única de la sesión.</td></tr><tr><td>session_data</td><td>LONGTEXT</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Datos de sesión serializados por Django.</td></tr><tr><td>expire_date</td><td>DATETIME(6)</td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Fecha y hora de expiración de la sesión.</td></tr></tbody></table></div>
+<a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="usuario_groups"><div class="entitytop"><h3>usuario_groups</h3><span class="tag">3 atributos · PK: id</span></div><p>Vincula el usuario personalizado con grupos internos de Django.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>BIGINT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la asociación.</td></tr><tr><td>usuario_id</td><td>INT</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>—</td><td>—</td><td>Usuario personalizado asociado.</td></tr><tr><td>group_id</td><td>INT</td><td>No</td><td>FK</td><td>auth_group.id</td><td>—</td><td>—</td><td>Grupo interno de Django asignado al usuario.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> Unicidad compuesta: usuario_id, group_id.</div><a class="toplink" href="#home">Volver al índice</a></section>
+<section class="entity" id="usuario_user_permissions"><div class="entitytop"><h3>usuario_user_permissions</h3><span class="tag">3 atributos · PK: id</span></div><p>Vincula el usuario personalizado con permisos individuales de Django.</p><div class="tablewrap"><table><thead><tr>
+<th scope="col">Atributo</th>
+<th scope="col">Tipo MySQL</th>
+<th scope="col">Admite nulos</th>
+<th scope="col">Clave</th>
+<th scope="col">Referencia FK</th>
+<th scope="col">Default SQL</th>
+<th scope="col">Extra</th>
+<th scope="col">Descripción funcional</th>
+</tr></thead><tbody><tr><td>id</td><td>BIGINT</td><td>No</td><td>PK</td><td>—</td><td>—</td><td>AI</td><td>Identificador de la asociación.</td></tr><tr><td>usuario_id</td><td>INT</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>—</td><td>—</td><td>Usuario al que se concede el permiso.</td></tr><tr><td>permission_id</td><td>INT</td><td>No</td><td>FK</td><td>auth_permission.id</td><td>—</td><td>—</td><td>Permiso individual de Django concedido al usuario.</td></tr></tbody></table></div>
+<div class="businessrule"><strong>Restricciones adicionales:</strong> Unicidad compuesta: usuario_id, permission_id.</div><a class="toplink" href="#home">Volver al índice</a></section>
+<footer>Proyecto integrado de Informática · Sistema POS Parque Safari · Diccionario de datos de la versión final.</footer></main></body></html>
