@@ -1,0 +1,1847 @@
+[
+{
+  "model": "usuarios.rol",
+  "pk": 1,
+  "fields": {
+    "nombre": "ADMINISTRADOR",
+    "descripcion": "Administración general"
+  }
+},
+{
+  "model": "usuarios.rol",
+  "pk": 2,
+  "fields": {
+    "nombre": "CAJERO",
+    "descripcion": "Ventas y cajas"
+  }
+},
+{
+  "model": "usuarios.rol",
+  "pk": 3,
+  "fields": {
+    "nombre": "MESERO",
+    "descripcion": "Atención de mesas"
+  }
+},
+{
+  "model": "usuarios.rol",
+  "pk": 4,
+  "fields": {
+    "nombre": "COCINA",
+    "descripcion": "Preparación de pedidos"
+  }
+},
+{
+  "model": "operaciones.puntoventa",
+  "pk": 1,
+  "fields": {
+    "nombre": "Restaurante",
+    "tipo": "RESTAURANTE",
+    "estado": true
+  }
+},
+{
+  "model": "operaciones.puntoventa",
+  "pk": 2,
+  "fields": {
+    "nombre": "Atracciones",
+    "tipo": "ATRACCIONES",
+    "estado": true
+  }
+},
+{
+  "model": "operaciones.puntoventa",
+  "pk": 3,
+  "fields": {
+    "nombre": "Tienda",
+    "tipo": "TIENDA",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 1,
+  "fields": {
+    "tipo": "ATRACCIONES",
+    "nombre": "Entradas y tickets",
+    "descripcion": "Entradas para las atracciones.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 2,
+  "fields": {
+    "tipo": "TIENDA",
+    "nombre": "Peluches",
+    "descripcion": "Peluches de animales del parque.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 3,
+  "fields": {
+    "tipo": "TIENDA",
+    "nombre": "Souvenirs",
+    "descripcion": "Recuerdos del Parque Safari.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 4,
+  "fields": {
+    "tipo": "TIENDA",
+    "nombre": "Accesorios",
+    "descripcion": "Accesorios y articulos de regalo.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 5,
+  "fields": {
+    "tipo": "RESTAURANTE",
+    "nombre": "Platos principales",
+    "descripcion": "Platos y preparaciones principales del restaurante.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 6,
+  "fields": {
+    "tipo": "RESTAURANTE",
+    "nombre": "Acompañamientos",
+    "descripcion": "Agregados y acompañamientos disponibles en Master Zoo.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 7,
+  "fields": {
+    "tipo": "RESTAURANTE",
+    "nombre": "Postres",
+    "descripcion": "Postres y helados del restaurante.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 8,
+  "fields": {
+    "tipo": "RESTAURANTE",
+    "nombre": "Bebidas",
+    "descripcion": "Bebidas frías y calientes del restaurante.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 9,
+  "fields": {
+    "tipo": "RESTAURANTE",
+    "nombre": "Hamburguesas",
+    "descripcion": "Hamburguesas de la carta Mc Safari, con opción sola o con papas fritas.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.categoria",
+  "pk": 10,
+  "fields": {
+    "tipo": "RESTAURANTE",
+    "nombre": "Acompañamientos y snacks",
+    "descripcion": "Papas, nuggets, empanadas y otros acompañamientos de Mc Safari.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.atraccion",
+  "pk": 1,
+  "fields": {
+    "nombre": "Safari Expedition",
+    "descripcion": "Recorrido temático en bote eléctrico con guía, animales y figuras animatrónicas.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.atraccion",
+  "pk": 2,
+  "fields": {
+    "nombre": "Safari Jurásico",
+    "descripcion": "Recorrido en vehículo para conocer dinosaurios animatrónicos de tamaño real.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.atraccion",
+  "pk": 3,
+  "fields": {
+    "nombre": "Safari Felinos",
+    "descripcion": "Experiencia en vehículo acondicionado para observar leones africanos de cerca.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.atraccion",
+  "pk": 4,
+  "fields": {
+    "nombre": "Safari Herbívoros",
+    "descripcion": "Recorrido en vehículo para observar animales herbívoros, incluida la jirafa Shaka.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 1,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Filete de res salteado al wok",
+    "descripcion": "Filete de res salteado con cebollín y champiñones, acompañado de arroz blanco y papas rústicas.",
+    "precio": 14500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_c7ac3fb3737144cd91677d7605fab82d~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 2,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Costillas de cerdo",
+    "descripcion": "Costillas de cerdo con salsa BBQ y guarnición a elección.",
+    "precio": 13000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_8c7aead030fd4c2499194cfce083b053~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 3,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Plateada de vacuno",
+    "descripcion": "Plateada de vacuno cocinada lentamente con guarnición a elección.",
+    "precio": 13500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_b7ece326412d49c59bdec8f2fd1b4941~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 4,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Pechuga de pollo a la plancha",
+    "descripcion": "Pechuga de pollo a la plancha con guarnición a elección.",
+    "precio": 9500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_8050df8d8d1b4a259f1052108ca15114~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 5,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Ensalada César",
+    "descripcion": "Lechuga romana, salsa César, crutones y queso parmesano.",
+    "precio": 8990,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_3ec0e6628738482fa5a3c6561bef3fbe~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 6,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Safari Burger",
+    "descripcion": "Hamburguesa de res, salsa de la casa, cheddar, vegetales y papas fritas.",
+    "precio": 9500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_7799c5c528b04c2298df8ae8d3f5dfee~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 7,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Menú niños",
+    "descripcion": "Pechuga de pollo a la plancha acompañada de papas fritas.",
+    "precio": 9500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_35301c8ca07b4c5f983912f97b6011ff~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 8,
+  "fields": {
+    "categoria": 5,
+    "atraccion": null,
+    "nombre": "Ensalada fresca",
+    "descripcion": "Mix de hojas verdes, tomate, pepino, choclo y zanahoria.",
+    "precio": 7500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_b9880740183742958be12b39b153272b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 9,
+  "fields": {
+    "categoria": 6,
+    "atraccion": null,
+    "nombre": "Arroz blanco",
+    "descripcion": "Porción de arroz blanco.",
+    "precio": 2500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_a8d8e040a1e74d1eb11ff14a55e94837~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 10,
+  "fields": {
+    "categoria": 6,
+    "atraccion": null,
+    "nombre": "Papas fritas (agregado)",
+    "descripcion": "Porción de papas fritas como agregado.",
+    "precio": 3500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_a8d8e040a1e74d1eb11ff14a55e94837~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 11,
+  "fields": {
+    "categoria": 6,
+    "atraccion": null,
+    "nombre": "Puré",
+    "descripcion": "Porción de puré.",
+    "precio": 2500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_a8d8e040a1e74d1eb11ff14a55e94837~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 12,
+  "fields": {
+    "categoria": 6,
+    "atraccion": null,
+    "nombre": "Verduras salteadas y papas rústicas",
+    "descripcion": "Porción de verduras salteadas y papas rústicas.",
+    "precio": 3500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_a8d8e040a1e74d1eb11ff14a55e94837~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 13,
+  "fields": {
+    "categoria": 7,
+    "atraccion": null,
+    "nombre": "Celestino",
+    "descripcion": "Panqueques con manjar, helado, salsa de chocolate y crema chantillí.",
+    "precio": 4500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_b10bba9938d644de82ebdbb3f164d96a~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 14,
+  "fields": {
+    "categoria": 7,
+    "atraccion": null,
+    "nombre": "Copa de helado",
+    "descripcion": "Copa de helado a elección, según disponibilidad.",
+    "precio": 5500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_a55e54c01fb1448b9da9cafd1fbf3b2a~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 15,
+  "fields": {
+    "categoria": 8,
+    "atraccion": null,
+    "nombre": "Jugos naturales",
+    "descripcion": "Jugo natural de pulpa, variedades según disponibilidad.",
+    "precio": 3500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_1756ac3ee2804a2085fdf975775efaf7~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 16,
+  "fields": {
+    "categoria": 8,
+    "atraccion": null,
+    "nombre": "Bebida en lata",
+    "descripcion": "Bebidas en lata, variedades.",
+    "precio": 2000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_a53138805dbc4b758e1013af30d217ad~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 17,
+  "fields": {
+    "categoria": 8,
+    "atraccion": null,
+    "nombre": "Agua con o sin gas",
+    "descripcion": "Agua mineral con gas o sin gas.",
+    "precio": 2000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_a53138805dbc4b758e1013af30d217ad~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 18,
+  "fields": {
+    "categoria": 8,
+    "atraccion": null,
+    "nombre": "Agua con sabores",
+    "descripcion": "Agua saborizada, variedades.",
+    "precio": 2000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_a53138805dbc4b758e1013af30d217ad~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 19,
+  "fields": {
+    "categoria": 8,
+    "atraccion": null,
+    "nombre": "Té o café",
+    "descripcion": "Té o café, variedades.",
+    "precio": 2000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_a53138805dbc4b758e1013af30d217ad~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 20,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Doble Mister T (solo)",
+    "descripcion": "Hamburguesa doble con doble cheddar, pepinillo y salsa BBQ.",
+    "precio": 7500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_9ab7bb928d914dc7988ba5ca9ccf2af6~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 21,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Doble Mister T + papas fritas",
+    "descripcion": "Hamburguesa doble con doble cheddar, pepinillo y salsa BBQ, acompañada de papas fritas.",
+    "precio": 9500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_9ab7bb928d914dc7988ba5ca9ccf2af6~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 22,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Shaka (solo)",
+    "descripcion": "Hamburguesa con tomate, lechuga, cebolla morada y pepinillo.",
+    "precio": 5500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_5348b70b5e6e45d79dcff776a9bb3587~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 23,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Shaka + papas fritas",
+    "descripcion": "Hamburguesa con tomate, lechuga, cebolla morada y pepinillo, acompañada de papas fritas.",
+    "precio": 7500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_5348b70b5e6e45d79dcff776a9bb3587~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 24,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Guapo (solo)",
+    "descripcion": "Hamburguesa con cheddar, tocino y salsa BBQ.",
+    "precio": 6500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_502a9eec6ea44c89a4b1dbad726ed8d5~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 25,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Guapo + papas fritas",
+    "descripcion": "Hamburguesa con cheddar, tocino y salsa BBQ, acompañada de papas fritas.",
+    "precio": 8500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_502a9eec6ea44c89a4b1dbad726ed8d5~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 26,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Sisay (solo)",
+    "descripcion": "Hamburguesa con salsa BBQ, tocino, cheddar y aros de cebolla.",
+    "precio": 7000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_9b03ce96c32d47cda07b04aa0829904b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 27,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Sisay + papas fritas",
+    "descripcion": "Hamburguesa con salsa BBQ, tocino, cheddar y aros de cebolla, acompañada de papas fritas.",
+    "precio": 9000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_9b03ce96c32d47cda07b04aa0829904b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 28,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Hamburguesa queso (solo)",
+    "descripcion": "Hamburguesa con queso cheddar.",
+    "precio": 5500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_830ef34c9c354299a0ad61600ea42fa5~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 29,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Hamburguesa queso + papas fritas",
+    "descripcion": "Hamburguesa con queso cheddar, acompañada de papas fritas.",
+    "precio": 7500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_830ef34c9c354299a0ad61600ea42fa5~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 30,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Hamburguesa italiana (solo)",
+    "descripcion": "Hamburguesa con tomate y palta.",
+    "precio": 5500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_62ed16f392c54de387037c30c60a4a7b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 31,
+  "fields": {
+    "categoria": 9,
+    "atraccion": null,
+    "nombre": "Hamburguesa italiana + papas fritas",
+    "descripcion": "Hamburguesa con tomate y palta, acompañada de papas fritas.",
+    "precio": 7500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_62ed16f392c54de387037c30c60a4a7b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 32,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Canasto Mac",
+    "descripcion": "Papas fritas, 6 empanadas, 5 aros de cebolla y 5 nuggets.",
+    "precio": 9000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_59d838433e4e4bacb398e5fdb9e8279b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 33,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Papas Mac",
+    "descripcion": "Papas fritas con tocino, queso cheddar, tomate y ciboulette.",
+    "precio": 7000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_8ccbabf387b74c5bb2b144bb9fd42b32~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 34,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Salchipapas",
+    "descripcion": "Papas fritas y porción de vienesas.",
+    "precio": 6000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_f6b26dd79c7d4679aa65411ffc0f9051~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 35,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Papas fritas",
+    "descripcion": "Porción de papas fritas.",
+    "precio": 4500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_0564aaa7bfde42c184587bdae5e076ad~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 36,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Papas fritas y nuggets",
+    "descripcion": "Papas fritas y 5 unidades de nuggets.",
+    "precio": 6000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_b8bd6afaf515427c8fe89b9e8dc7dbf1~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 37,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Nuggets",
+    "descripcion": "Porción de 10 unidades de nuggets.",
+    "precio": 3500,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_7b6b864c45324010b8c784089b93597b~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 38,
+  "fields": {
+    "categoria": 10,
+    "atraccion": null,
+    "nombre": "Empanadas de queso",
+    "descripcion": "Porción de 6 empanadas de queso.",
+    "precio": 3000,
+    "requiere_preparacion": true,
+    "imagen": "https://static.wixstatic.com/media/586d56_48c372602c3e416aa324051e256ea4f3~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 39,
+  "fields": {
+    "categoria": 1,
+    "atraccion": 1,
+    "nombre": "Safari Expedition",
+    "descripcion": "Recorrido temático en bote eléctrico con guía, animales y figuras animatrónicas.",
+    "precio": 7000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/1ef62a_25ad271fe0004fcaac7daa3f39f8cf70~mv2.jpeg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 40,
+  "fields": {
+    "categoria": 1,
+    "atraccion": 2,
+    "nombre": "Safari Jurásico",
+    "descripcion": "Recorrido en vehículo para conocer dinosaurios animatrónicos de tamaño real.",
+    "precio": 7000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_e159c2041a5b44449dfe70c7a7a14788~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 41,
+  "fields": {
+    "categoria": 1,
+    "atraccion": 3,
+    "nombre": "Safari Felinos",
+    "descripcion": "Experiencia en vehículo acondicionado para observar leones africanos de cerca.",
+    "precio": 8000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_03b848e9572e47fd9f5b78a6a82611d6~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.producto",
+  "pk": 42,
+  "fields": {
+    "categoria": 1,
+    "atraccion": 4,
+    "nombre": "Safari Herbívoros",
+    "descripcion": "Recorrido en vehículo para observar animales herbívoros, incluida la jirafa Shaka.",
+    "precio": 7000,
+    "requiere_preparacion": false,
+    "imagen": "https://static.wixstatic.com/media/586d56_54a1f90465534739a904c668f94342ae~mv2.jpg",
+    "estado": true
+  }
+},
+{
+  "model": "productos.menu",
+  "pk": 1,
+  "fields": {
+    "punto_venta": 2,
+    "nombre": "Entradas y tickets",
+    "descripcion": "Entradas para las atracciones del parque.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.menu",
+  "pk": 2,
+  "fields": {
+    "punto_venta": 3,
+    "nombre": "Catalogo de tienda",
+    "descripcion": "Productos y recuerdos del Parque Safari.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.menu",
+  "pk": 3,
+  "fields": {
+    "punto_venta": 1,
+    "nombre": "Master Zoo",
+    "descripcion": "Carta del restaurante Master Zoo de Parque Safari.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.menu",
+  "pk": 4,
+  "fields": {
+    "punto_venta": 1,
+    "nombre": "Mc Safari",
+    "descripcion": "Carta de comida rápida Mc Safari de Parque Safari.",
+    "estado": true
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    1,
+    39
+  ],
+  "fields": {
+    "menu": 1,
+    "producto": 39
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    1,
+    40
+  ],
+  "fields": {
+    "menu": 1,
+    "producto": 40
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    1,
+    41
+  ],
+  "fields": {
+    "menu": 1,
+    "producto": 41
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    1,
+    42
+  ],
+  "fields": {
+    "menu": 1,
+    "producto": 42
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    1
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 1
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    2
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 2
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    3
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 3
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    4
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 4
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    5
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 5
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    6
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 6
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    7
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 7
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    8
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 8
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    9
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 9
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    10
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 10
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    11
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 11
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    12
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 12
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    13
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 13
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    14
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 14
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    15
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 15
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    16
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 16
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    17
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 17
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    18
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 18
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    3,
+    19
+  ],
+  "fields": {
+    "menu": 3,
+    "producto": 19
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    20
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 20
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    21
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 21
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    22
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 22
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    23
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 23
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    24
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 24
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    25
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 25
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    26
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 26
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    27
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 27
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    28
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 28
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    29
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 29
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    30
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 30
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    31
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 31
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    32
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 32
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    33
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 33
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    34
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 34
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    35
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 35
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    36
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 36
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    37
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 37
+  }
+},
+{
+  "model": "productos.menuproducto",
+  "pk": [
+    4,
+    38
+  ],
+  "fields": {
+    "menu": 4,
+    "producto": 38
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 1,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 2,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 3,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 4,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 5,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 6,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 7,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "A7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 8,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 9,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 10,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 11,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 12,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 13,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 14,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "B7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 15,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 16,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 17,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 18,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 19,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 20,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 21,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "C7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 22,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 23,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 24,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 25,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 26,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 27,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 28,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "D7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 29,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 30,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 31,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 32,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 33,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 34,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 35,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "E7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 36,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 37,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 38,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 39,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 40,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 41,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 42,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "F7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 43,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 44,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 45,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 46,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 47,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 48,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 49,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "G7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 50,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H1",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 51,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H2",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 52,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H3",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 53,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H4",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 54,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H5",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 55,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H6",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "restaurante.mesa",
+  "pk": 56,
+  "fields": {
+    "punto_venta": 1,
+    "identificador": "H7",
+    "capacidad": 4,
+    "estado": "DISPONIBLE"
+  }
+}
+]

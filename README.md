@@ -40,7 +40,7 @@ Para ejecutar el proyecto de manera local se requiere tener instalado Python, No
 ### 1. Obtener el proyecto
 
 ```powershell
-git clone -b integracion-react https://github.com/Alisjoma10/PROYECTO_SAFARI.git
+git clone -b POS_SAFARI_FINAL https://github.com/Alisjoma10/PROYECTO_SAFARI.git
 cd PROYECTO_SAFARI
 ```
 
@@ -61,8 +61,7 @@ Si se comienza con una base de datos vacía, ejecutar:
 
 ```powershell
 python manage.py migrate
-python manage.py cargar_catalogo_safari
-python manage.py cargar_atracciones_safari --aplicar
+python manage.py loaddata fixtures/plan_b_inicial.json
 python manage.py createsuperuser
 ```
 
@@ -132,3 +131,24 @@ El sistema fue desarrollado con fines académicos y está preparado para su ejec
 La impresión de documentos se encuentra preparada para el formato térmico de 80 mm. La comprobación con una impresora física y la puesta en marcha en las instalaciones del parque quedan fuera de las pruebas realizadas en esta entrega.
 
 El desarrollo de este proyecto nos permitió aplicar los conocimientos adquiridos durante nuestra formación, relacionando el diseño de bases de datos, la programación y el desarrollo de interfaces con las necesidades de un entorno de trabajo real.
+
+## Respaldo de la base de datos - Plan B
+
+La estructura de las 35 tablas se reconstruye mediante las migraciones de Django.
+
+El archivo fixtures/plan_b_inicial.json contiene 165 registros iniciales:
+
+- 4 roles.
+- 3 puntos de venta.
+- 10 categorias.
+- 4 atracciones.
+- 42 productos con precios e imagenes.
+- 4 menus.
+- 42 asociaciones de productos a menus.
+- 56 mesas.
+
+La restauracion fue comprobada exitosamente en SQLite el 9 de diciembre de 2026. La restauracion en MySQL queda pendiente de verificar.
+
+El respaldo no contiene usuarios, contrasenas, sesiones ni ventas.
+
+Consultar documentacion/base_de_datos/RECONSTRUCCION.md para mas informacion.
