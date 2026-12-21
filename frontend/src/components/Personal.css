@@ -1,0 +1,64 @@
+.tabla-personal-contenedor {
+  background: white;
+  border: 1px solid #deded6;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.tabla-personal {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+  text-align: left;
+}
+
+.tabla-personal th {
+  background: #e7ebdf;
+  color: #30432c;
+  padding: 18px 15px;
+  font-size: 13px;
+}
+
+.tabla-personal td {
+  padding: 18px 15px;
+  font-size: 14px;
+  border-bottom: 1px solid #eeeeea;
+}
+
+.tabla-personal tbody tr:hover {
+  background: #fafaf6;
+}
+
+.tabla-personal tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.personal-activo {
+  display: inline-block;
+  background: #e7ebdf;
+  color: #426039;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.personal-inactivo {
+  display: inline-block;
+  background: #f9e4e4;
+  color: #a52b2b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.personal-acciones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.personal-acciones button {
+  white-space: nowrap;
+}

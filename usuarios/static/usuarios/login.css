@@ -1,0 +1,209 @@
+:root {
+    --oliva: #506408;
+    --crema: #fff8e9;
+    --beige: #eee5d2;
+    --tinta: #24251c;
+    --franja: clamp(58px, 8vh, 76px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    color: var(--tinta);
+    background: var(--beige);
+}
+
+.franja {
+    position: relative;
+    flex-shrink: 0;
+    height: var(--franja);
+    background: #485b16 url('franja_safari.svg') no-repeat center;
+    background-size: cover;
+}
+
+.logo {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 6px;
+    transform: translateX(-50%);
+    width: 66px;
+    height: auto;
+}
+
+.pantalla-login {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: 48px 24px 32px;
+}
+
+.imagen-safari {
+    flex: 0 0 auto;
+    width: clamp(150px, 17vw, 210px);
+}
+
+.imagen-safari img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(43, 39, 24, .10);
+}
+
+.tarjeta-login {
+    flex: 0 1 440px;
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    background: var(--crema);
+    border: 1px solid #ded3ba;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 24px rgba(43, 39, 24, .10) !important;
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(27px, 2.8vw, 34px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.subtitulo {
+    margin: 7px 0 26px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 7px 32px;
+}
+
+/* Cada campo conserva un solo icono, junto a la entrada. */
+.form-label svg { display: none; }
+
+.campo svg, .boton-ingresar svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.campo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+}
+
+.form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #c9c2b2;
+    border-radius: 8px;
+    background: #fffefa;
+    color: var(--tinta);
+    font-size: 16px;
+}
+
+.form-control:focus {
+    border-color: var(--oliva);
+    outline: 2px solid #81983c;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.campo-contrasena {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.campo-contrasena input { padding-right: 48px; }
+
+#ver-contrasena {
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    bottom: 1px;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--tinta);
+}
+
+.boton-ingresar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 25px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--oliva);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton-ingresar:hover, .boton-ingresar:focus-visible {
+    background: #40520a;
+    color: white;
+}
+
+.aviso {
+    padding: 10px 12px;
+    background: #f8e0d9;
+    color: #852c1c;
+    border: 1px solid #cf9d91;
+    border-radius: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Celulares: la imagen decorativa no ocupa espacio del formulario. */
+@media (max-width: 700px) {
+    .pantalla-login {
+        gap: 0;
+        padding: 48px 16px 28px;
+    }
+    .imagen-safari { display: none; }
+    .tarjeta-login { flex-basis: 440px; padding: 26px 22px; }
+}
+
+/* Pantallas de poca altura: se permite desplazar la pagina. */
+@media (max-height: 580px) and (min-width: 701px) {
+    .pantalla-login { padding-top: 36px; padding-bottom: 24px; }
+    .imagen-safari { width: 150px; }
+    .tarjeta-login { padding: 24px; }
+}
+
+@media (max-width: 360px) {
+    .tarjeta-login { padding: 22px 16px; }
+}

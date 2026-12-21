@@ -1,0 +1,266 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Diccionario de datos | POS Safari definitivo</title><style>body{font:14px Arial;color:#26352b;margin:35px;max-width:1200px}h1{color:#33563a}h2{margin-top:28px;color:#33563a}table{border-collapse:collapse;width:100%;margin-bottom:20px}td,th{padding:7px;border:1px solid #ced8cf;text-align:left}th{background:#33563a;color:white}tr:nth-child(even){background:#f2f6ef}a{color:#33563a}small{color:#52635a}@media print{h2{break-after:avoid}tr{break-inside:avoid}}</style><h1>Diccionario de datos – POS Safari definitivo</h1><p>35 tablas, estructuras y relaciones obtenidas de los modelos y migraciones de Django. Tipos previstos para MySQL 8.0. Los campos nuevos de pago permiten distinguir efectivo recibido y vuelto entregado, dejando nulos los datos históricos no registrados.</p><p>PK: clave primaria · FK: clave foránea · UQ: único · AI: autoincremental.</p><h2>Índice de tablas</h2><p><a href="#aplicacion_pago">aplicacion_pago</a> · <a href="#asignacion_punto_venta">asignacion_punto_venta</a> · <a href="#atencion_mesa">atencion_mesa</a> · <a href="#atraccion">atraccion</a> · <a href="#auth_group">auth_group</a> · <a href="#auth_group_permissions">auth_group_permissions</a> · <a href="#auth_permission">auth_permission</a> · <a href="#caja">caja</a> · <a href="#categoria">categoria</a> · <a href="#detalle_pedido">detalle_pedido</a> · <a href="#detalle_venta">detalle_venta</a> · <a href="#django_admin_log">django_admin_log</a> · <a href="#django_content_type">django_content_type</a> · <a href="#django_migrations">django_migrations</a> · <a href="#django_session">django_session</a> · <a href="#jornada">jornada</a> · <a href="#jornada_general">jornada_general</a> · <a href="#menu">menu</a> · <a href="#menu_producto">menu_producto</a> · <a href="#mesa">mesa</a> · <a href="#movimiento_caja">movimiento_caja</a> · <a href="#ocupacion_mesa">ocupacion_mesa</a> · <a href="#orden_preparacion">orden_preparacion</a> · <a href="#pago">pago</a> · <a href="#pedido">pedido</a> · <a href="#producto">producto</a> · <a href="#punto_venta">punto_venta</a> · <a href="#rol">rol</a> · <a href="#ticket_atraccion">ticket_atraccion</a> · <a href="#trabajador">trabajador</a> · <a href="#usuario">usuario</a> · <a href="#usuario_groups">usuario_groups</a> · <a href="#usuario_rol">usuario_rol</a> · <a href="#usuario_user_permissions">usuario_user_permissions</a> · <a href="#venta">venta</a></p>
+<h2 id="aplicacion_pago">aplicacion_pago</h2><p>Tabla de aplicacion pago</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_aplicacion</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id aplicacion</td></tr>
+<tr><td>id_pago</td><td>integer</td><td>No</td><td>FK</td><td>pago.id_pago</td><td>Pago</td></tr>
+<tr><td>id_venta</td><td>integer</td><td>No</td><td>FK</td><td>venta.id_venta</td><td>Venta</td></tr>
+<tr><td>monto_aplicado</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Monto aplicado</td></tr>
+</tbody></table>
+<h2 id="asignacion_punto_venta">asignacion_punto_venta</h2><p>Asignación del trabajador a un POS durante la jornada, autorizada por administración.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_asignacion</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id asignacion</td></tr>
+<tr><td>id_jornada</td><td>integer</td><td>No</td><td>FK</td><td>jornada.id_jornada</td><td>Jornada</td></tr>
+<tr><td>id_punto_venta</td><td>integer</td><td>No</td><td>FK</td><td>punto_venta.id_punto_venta</td><td>Punto venta</td></tr>
+<tr><td>fecha_inicio</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha inicio</td></tr>
+<tr><td>fecha_fin</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha fin</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="atencion_mesa">atencion_mesa</h2><p>Tabla de atencion mesa</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_atencion</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id atencion</td></tr>
+<tr><td>id_usuario</td><td>integer</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>fecha_inicio</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha inicio</td></tr>
+<tr><td>fecha_fin</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha fin</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="atraccion">atraccion</h2><p>Tabla de atraccion</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_atraccion</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id atraccion</td></tr>
+<tr><td>nombre</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="auth_group">auth_group</h2><p>Tabla de grupo</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>name</td><td>varchar(150)</td><td>No</td><td>UQ</td><td>—</td><td>Nombre</td></tr>
+</tbody></table>
+<h2 id="auth_group_permissions">auth_group_permissions</h2><p>Tabla de relación group-permission</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>group_id</td><td>integer</td><td>No</td><td>FK</td><td>auth_group.id</td><td>Group</td></tr>
+<tr><td>permission_id</td><td>integer</td><td>No</td><td>FK</td><td>auth_permission.id</td><td>Permission</td></tr>
+</tbody></table>
+<h2 id="auth_permission">auth_permission</h2><p>Tabla de permiso</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>name</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>content_type_id</td><td>integer</td><td>No</td><td>FK</td><td>django_content_type.id</td><td>Tipo de contenido</td></tr>
+<tr><td>codename</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>Nombre en código</td></tr>
+</tbody></table>
+<h2 id="caja">caja</h2><p>Caja individual, monto inicial, monto declarado, fecha y tipo de cierre.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_caja</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id caja</td></tr>
+<tr><td>id_jornada</td><td>integer</td><td>No</td><td>FK</td><td>jornada.id_jornada</td><td>Jornada</td></tr>
+<tr><td>monto_inicial</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Monto inicial</td></tr>
+<tr><td>monto_final</td><td>integer UNSIGNED</td><td>Sí</td><td>—</td><td>—</td><td>Efectivo contado por el cajero; nulo si no hubo cuadratura física.</td></tr>
+<tr><td>fecha_apertura</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha apertura</td></tr>
+<tr><td>fecha_cierre</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha cierre</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+<tr><td>tipo_cierre</td><td>varchar(12)</td><td>No</td><td>—</td><td>—</td><td>Tipo cierre</td></tr>
+</tbody></table>
+<h2 id="categoria">categoria</h2><p>Tabla de categoria</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_categoria</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id categoria</td></tr>
+<tr><td>tipo</td><td>varchar(50)</td><td>No</td><td>—</td><td>—</td><td>Tipo</td></tr>
+<tr><td>nombre</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<p><small>Restricciones: ck_categoria_tipo_valido</small></p>
+<h2 id="detalle_pedido">detalle_pedido</h2><p>Tabla de detalle pedido</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_detalle_pedido</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id detalle pedido</td></tr>
+<tr><td>id_pedido</td><td>integer</td><td>No</td><td>FK</td><td>pedido.id_pedido</td><td>Pedido</td></tr>
+<tr><td>id_producto</td><td>integer</td><td>No</td><td>FK</td><td>producto.id_producto</td><td>Producto</td></tr>
+<tr><td>id_orden_preparacion</td><td>integer</td><td>Sí</td><td>FK</td><td>orden_preparacion.id_orden</td><td>Orden preparacion</td></tr>
+<tr><td>cantidad</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Cantidad</td></tr>
+<tr><td>precio_unitario</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Precio unitario</td></tr>
+<tr><td>observaciones</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Observaciones</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="detalle_venta">detalle_venta</h2><p>Tabla de detalle venta</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_detalle_venta</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id detalle venta</td></tr>
+<tr><td>id_venta</td><td>integer</td><td>No</td><td>FK</td><td>venta.id_venta</td><td>Venta</td></tr>
+<tr><td>id_producto</td><td>integer</td><td>No</td><td>FK</td><td>producto.id_producto</td><td>Producto</td></tr>
+<tr><td>cantidad</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Cantidad</td></tr>
+<tr><td>precio_unitario</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Precio unitario</td></tr>
+<tr><td>subtotal</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Subtotal</td></tr>
+<tr><td>id_autorizador</td><td>integer</td><td>Sí</td><td>FK</td><td>usuario.id_usuario</td><td>Autorizado por</td></tr>
+</tbody></table>
+<h2 id="django_admin_log">django_admin_log</h2><p>Tabla de entrada de registro</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>action_time</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Hora de la acción</td></tr>
+<tr><td>user_id</td><td>integer</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>content_type_id</td><td>integer</td><td>Sí</td><td>FK</td><td>django_content_type.id</td><td>Tipo de contenido</td></tr>
+<tr><td>object_id</td><td>longtext</td><td>Sí</td><td>—</td><td>—</td><td>Id del objeto</td></tr>
+<tr><td>object_repr</td><td>varchar(200)</td><td>No</td><td>—</td><td>—</td><td>Repr del objeto</td></tr>
+<tr><td>action_flag</td><td>smallint UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Marca de acción</td></tr>
+<tr><td>change_message</td><td>longtext</td><td>No</td><td>—</td><td>—</td><td>Mensaje de cambio</td></tr>
+</tbody></table>
+<h2 id="django_content_type">django_content_type</h2><p>Tabla de tipo de contenido</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>app_label</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>App label</td></tr>
+<tr><td>model</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>Nombre de la clase modelo de python</td></tr>
+</tbody></table>
+<h2 id="django_migrations">django_migrations</h2><p>Tabla de migration</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>bigint AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>app</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>App</td></tr>
+<tr><td>name</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Name</td></tr>
+<tr><td>applied</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Applied</td></tr>
+</tbody></table>
+<h2 id="django_session">django_session</h2><p>Tabla de sesión</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>session_key</td><td>varchar(40)</td><td>No</td><td>PK</td><td>—</td><td>Clave de sesión</td></tr>
+<tr><td>session_data</td><td>longtext</td><td>No</td><td>—</td><td>—</td><td>Datos de sesión</td></tr>
+<tr><td>expire_date</td><td>datetime(6)</td><td>No</td><td>Índice</td><td>—</td><td>Fecha de caducidad</td></tr>
+</tbody></table>
+<h2 id="jornada">jornada</h2><p>Jornada de trabajo individual.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_jornada</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id jornada</td></tr>
+<tr><td>id_usuario</td><td>integer</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>id_jornada_general</td><td>integer</td><td>Sí</td><td>FK</td><td>jornada_general.id_jornada_general</td><td>Jornada general</td></tr>
+<tr><td>fecha_inicio</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha inicio</td></tr>
+<tr><td>fecha_fin</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha fin</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<p><small>Restricciones: uq_jornada_general_usuario</small></p>
+<h2 id="jornada_general">jornada_general</h2><p>Jornada comercial diaria.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_jornada_general</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id jornada general</td></tr>
+<tr><td>fecha</td><td>date</td><td>No</td><td>UQ</td><td>—</td><td>Fecha</td></tr>
+<tr><td>fecha_inicio</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha inicio</td></tr>
+<tr><td>fecha_fin</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha fin</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="menu">menu</h2><p>Menú asociado a un POS; Master Zoo y Mc Safari comparten restaurante.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_menu</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id menu</td></tr>
+<tr><td>id_punto_venta</td><td>integer</td><td>No</td><td>FK</td><td>punto_venta.id_punto_venta</td><td>Punto venta</td></tr>
+<tr><td>nombre</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="menu_producto">menu_producto</h2><p>Tabla de menu producto</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_menu</td><td>integer</td><td>No</td><td>PK, FK</td><td>menu.id_menu</td><td>Menu</td></tr>
+<tr><td>id_producto</td><td>integer</td><td>No</td><td>PK, FK</td><td>producto.id_producto</td><td>Producto</td></tr>
+</tbody></table>
+<h2 id="mesa">mesa</h2><p>Mesa individual del restaurante.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_mesa</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id mesa</td></tr>
+<tr><td>id_punto_venta</td><td>integer</td><td>No</td><td>FK</td><td>punto_venta.id_punto_venta</td><td>Punto venta</td></tr>
+<tr><td>identificador</td><td>varchar(30)</td><td>No</td><td>—</td><td>—</td><td>Identificador</td></tr>
+<tr><td>capacidad</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Capacidad</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="movimiento_caja">movimiento_caja</h2><p>Ingresos, retiros y pagos asociados a una caja.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_movimiento</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id movimiento</td></tr>
+<tr><td>id_caja</td><td>integer</td><td>No</td><td>FK</td><td>caja.id_caja</td><td>Caja</td></tr>
+<tr><td>id_pago</td><td>integer</td><td>Sí</td><td>FK, UQ</td><td>pago.id_pago</td><td>Pago</td></tr>
+<tr><td>tipo_movimiento</td><td>varchar(30)</td><td>No</td><td>—</td><td>—</td><td>Tipo movimiento</td></tr>
+<tr><td>monto</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Monto neto del pago o movimiento, en pesos chilenos.</td></tr>
+<tr><td>fecha</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha</td></tr>
+<tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
+</tbody></table>
+<h2 id="ocupacion_mesa">ocupacion_mesa</h2><p>Tabla de ocupacion mesa</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_ocupacion</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id ocupacion</td></tr>
+<tr><td>id_atencion</td><td>integer</td><td>No</td><td>FK</td><td>atencion_mesa.id_atencion</td><td>Atencion</td></tr>
+<tr><td>id_mesa</td><td>integer</td><td>No</td><td>FK</td><td>mesa.id_mesa</td><td>Mesa</td></tr>
+<tr><td>fecha_inicio</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha inicio</td></tr>
+<tr><td>fecha_fin</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha fin</td></tr>
+</tbody></table>
+<h2 id="orden_preparacion">orden_preparacion</h2><p>Orden de preparación impresa dirigida a cocina o barra; no requiere usuario de cocina.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_orden</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id orden</td></tr>
+<tr><td>id_pedido</td><td>integer</td><td>No</td><td>FK</td><td>pedido.id_pedido</td><td>Pedido</td></tr>
+<tr><td>destino</td><td>varchar(50)</td><td>No</td><td>—</td><td>—</td><td>Destino</td></tr>
+<tr><td>fecha_envio</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha envio</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="pago">pago</h2><p>Pagos aprobados y medios de pago; monto neto aplicado, efectivo recibido y vuelto entregado.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_pago</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id pago</td></tr>
+<tr><td>codigo_operacion</td><td>char(32)</td><td>Sí</td><td>UQ</td><td>—</td><td>Codigo operacion</td></tr>
+<tr><td>id_caja</td><td>integer</td><td>Sí</td><td>FK</td><td>caja.id_caja</td><td>Caja</td></tr>
+<tr><td>fecha</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha</td></tr>
+<tr><td>monto</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Monto neto del pago o movimiento, en pesos chilenos.</td></tr>
+<tr><td>efectivo_recibido</td><td>integer UNSIGNED</td><td>Sí</td><td>—</td><td>—</td><td>Monto entregado físicamente por el cliente; no se aplica a otros medios.</td></tr>
+<tr><td>vuelto_entregado</td><td>integer UNSIGNED</td><td>Sí</td><td>—</td><td>—</td><td>Cambio entregado al cliente de ese pago en efectivo.</td></tr>
+<tr><td>medio_pago</td><td>varchar(30)</td><td>No</td><td>—</td><td>—</td><td>Medio pago</td></tr>
+<tr><td>codigo_autorizacion</td><td>varchar(50)</td><td>No</td><td>—</td><td>—</td><td>Codigo autorizacion</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="pedido">pedido</h2><p>Tabla de pedido</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_pedido</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id pedido</td></tr>
+<tr><td>codigo_operacion</td><td>char(32)</td><td>Sí</td><td>UQ</td><td>—</td><td>Codigo operacion</td></tr>
+<tr><td>fecha_entrega</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Fecha entrega</td></tr>
+<tr><td>id_asignacion</td><td>integer</td><td>No</td><td>FK</td><td>asignacion_punto_venta.id_asignacion</td><td>Asignacion</td></tr>
+<tr><td>id_atencion</td><td>integer</td><td>Sí</td><td>FK</td><td>atencion_mesa.id_atencion</td><td>Atencion</td></tr>
+<tr><td>id_venta</td><td>integer</td><td>Sí</td><td>FK</td><td>venta.id_venta</td><td>Venta</td></tr>
+<tr><td>fecha</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha</td></tr>
+<tr><td>tipo_consumo</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Tipo consumo</td></tr>
+<tr><td>tipo_atencion</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Tipo atencion</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+<tr><td>observaciones</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Observaciones</td></tr>
+</tbody></table>
+<h2 id="producto">producto</h2><p>Productos, precios, categoría y ruta local de imágenes.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_producto</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id producto</td></tr>
+<tr><td>id_categoria</td><td>integer</td><td>No</td><td>FK</td><td>categoria.id_categoria</td><td>Categoria</td></tr>
+<tr><td>id_atraccion</td><td>integer</td><td>Sí</td><td>FK</td><td>atraccion.id_atraccion</td><td>Atraccion</td></tr>
+<tr><td>nombre</td><td>varchar(150)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
+<tr><td>precio</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Precio</td></tr>
+<tr><td>requiere_preparacion</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Requiere preparacion</td></tr>
+<tr><td>imagen</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Imagen</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="punto_venta">punto_venta</h2><p>Tabla de punto venta</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_punto_venta</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id punto venta</td></tr>
+<tr><td>nombre</td><td>varchar(100)</td><td>No</td><td>UQ</td><td>—</td><td>Nombre</td></tr>
+<tr><td>tipo</td><td>varchar(50)</td><td>No</td><td>—</td><td>—</td><td>Tipo</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<p><small>Restricciones: ck_tipo_punto_venta_valido</small></p>
+<h2 id="rol">rol</h2><p>Perfiles de acceso: administrador, cajero y mesero.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_rol</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id rol</td></tr>
+<tr><td>nombre</td><td>varchar(100)</td><td>No</td><td>UQ</td><td>—</td><td>Nombre</td></tr>
+<tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
+</tbody></table>
+<h2 id="ticket_atraccion">ticket_atraccion</h2><p>Tabla de ticket atraccion</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_ticket</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id ticket</td></tr>
+<tr><td>id_atraccion</td><td>integer</td><td>No</td><td>FK</td><td>atraccion.id_atraccion</td><td>Atraccion</td></tr>
+<tr><td>id_detalle_venta</td><td>integer</td><td>No</td><td>FK</td><td>detalle_venta.id_detalle_venta</td><td>Detalle venta</td></tr>
+<tr><td>codigo</td><td>varchar(50)</td><td>No</td><td>UQ</td><td>—</td><td>Codigo</td></tr>
+<tr><td>fecha_emision</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha emision</td></tr>
+<tr><td>estado</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="trabajador">trabajador</h2><p>Tabla de trabajador</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_trabajador</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id trabajador</td></tr>
+<tr><td>id_usuario</td><td>integer</td><td>Sí</td><td>FK, UQ</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>identificacion</td><td>varchar(12)</td><td>No</td><td>UQ</td><td>—</td><td>Identificacion</td></tr>
+<tr><td>nombre</td><td>varchar(150)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+</tbody></table>
+<h2 id="usuario">usuario</h2><p>Identificación y autenticación de usuarios.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>last_login</td><td>datetime(6)</td><td>Sí</td><td>—</td><td>—</td><td>Último inicio de sesión</td></tr>
+<tr><td>is_superuser</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado de superusuario</td></tr>
+<tr><td>id_usuario</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id usuario</td></tr>
+<tr><td>nombre</td><td>varchar(150)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
+<tr><td>correo</td><td>varchar(254)</td><td>No</td><td>UQ</td><td>—</td><td>Correo</td></tr>
+<tr><td>contrasena_hash</td><td>varchar(128)</td><td>No</td><td>—</td><td>—</td><td>Password</td></tr>
+<tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Is active</td></tr>
+<tr><td>is_staff</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Is staff</td></tr>
+</tbody></table>
+<h2 id="usuario_groups">usuario_groups</h2><p>Tabla de relación usuario-group</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>bigint AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>usuario_id</td><td>integer</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>group_id</td><td>integer</td><td>No</td><td>FK</td><td>auth_group.id</td><td>Group</td></tr>
+</tbody></table>
+<h2 id="usuario_rol">usuario_rol</h2><p>Tabla de usuario rol</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_usuario</td><td>integer</td><td>No</td><td>PK, FK</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>id_rol</td><td>integer</td><td>No</td><td>PK, FK</td><td>rol.id_rol</td><td>Rol</td></tr>
+</tbody></table>
+<p><small>Restricciones: uq_usuario_rol_unico</small></p>
+<h2 id="usuario_user_permissions">usuario_user_permissions</h2><p>Tabla de relación usuario-permission</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id</td><td>bigint AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
+<tr><td>usuario_id</td><td>integer</td><td>No</td><td>FK</td><td>usuario.id_usuario</td><td>Usuario</td></tr>
+<tr><td>permission_id</td><td>integer</td><td>No</td><td>FK</td><td>auth_permission.id</td><td>Permission</td></tr>
+</tbody></table>
+<h2 id="venta">venta</h2><p>Venta individual y su caja, estado, total y modalidad.</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td>id_venta</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id venta</td></tr>
+<tr><td>codigo_operacion</td><td>char(32)</td><td>Sí</td><td>UQ</td><td>—</td><td>Codigo operacion</td></tr>
+<tr><td>id_asignacion</td><td>integer</td><td>No</td><td>FK</td><td>asignacion_punto_venta.id_asignacion</td><td>Asignacion</td></tr>
+<tr><td>id_caja</td><td>integer</td><td>Sí</td><td>FK</td><td>caja.id_caja</td><td>Caja</td></tr>
+<tr><td>id_trabajador</td><td>integer</td><td>Sí</td><td>FK</td><td>trabajador.id_trabajador</td><td>Trabajador</td></tr>
+<tr><td>fecha</td><td>datetime(6)</td><td>No</td><td>—</td><td>—</td><td>Fecha</td></tr>
+<tr><td>total</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Total</td></tr>
+<tr><td>vuelto</td><td>integer UNSIGNED</td><td>No</td><td>—</td><td>—</td><td>Vuelto</td></tr>
+<tr><td>tipo_venta</td><td>varchar(30)</td><td>No</td><td>—</td><td>—</td><td>Tipo venta</td></tr>
+<tr><td>modalidad_pago</td><td>varchar(30)</td><td>No</td><td>—</td><td>—</td><td>Modalidad pago</td></tr>
+<tr><td>estado_pago</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado pago</td></tr>
+<tr><td>estado_venta</td><td>varchar(20)</td><td>No</td><td>—</td><td>—</td><td>Estado venta</td></tr>
+</tbody></table>
+</html>
