@@ -289,6 +289,7 @@ class Command(BaseCommand):
                 producto, creado = Producto.objects.get_or_create(
                     nombre=nombre,
                     categoria=categoria,
+                    eliminado=False,
                     defaults={
                         "descripcion": descripcion,
                         "precio": precio,

@@ -260,6 +260,139 @@ class PruebasPOS(TestCase):
         respuesta = self.cliente.patch(f"/api/productos/{respuesta.data['id']}/", {'precio': 1500}, format='json')
         self.assertEqual(respuesta.status_code, 200, respuesta.data)
 
+    def test_eliminacion_exclusiva_del_administrador(self):
+        rutas = [f'/api/productos/{self.producto.pk}/',
+                 f'/api/atracciones/{self.atraccion.pk}/',
+                 f'/api/atracciones/{self.atraccion.pk}/entradas/{self.entrada.pk}/']
+        for usuario in (None, self.cajero, self.garzon, self.cocina):
+            self.cliente.force_authenticate(usuario)
+            for ruta in rutas:
+                self.assertEqual(self.cliente.delete(ruta).status_code, 403)
+        self.assertTrue(Producto.objects.filter(pk=self.producto.pk).exists())
+        self.assertTrue(Atraccion.objects.filter(pk=self.atraccion.pk).exists())
+        self.assertTrue(Producto.objects.filter(pk=self.entrada.pk).exists())
+
+    def test_eliminar_producto_sin_historial(self):
+        self.cliente.force_authenticate(self.admin)
+        pk = self.peluche.pk
+        menu = self.peluche.menuproducto_set.first().menu
+        self.assertEqual(self.cliente.delete(f'/api/productos/{pk}/').status_code, 200)
+        self.assertFalse(Producto.objects.filter(pk=pk).exists())
+        self.assertFalse(MenuProducto.objects.filter(producto_id=pk).exists())
+        self.assertTrue(Menu.objects.filter(pk=menu.pk).exists())
+        self.assertEqual(self.cliente.delete(f'/api/productos/{pk}/').status_code, 404)
+        # Las entradas solo se administran desde su propia sección.
+        self.assertEqual(self.cliente.delete(f'/api/productos/{self.entrada.pk}/').status_code, 400)
+
+    def test_eliminar_producto_vendido_archiva_y_conserva_historial(self):
+        self.cliente.force_authenticate(self.cajero)
+        self.assertEqual(self.post('/api/ventas/', self.venta()).status_code, 201)
+        self.cliente.force_authenticate(self.admin)
+        respuesta = self.cliente.delete(f'/api/productos/{self.producto.pk}/')
+        self.assertEqual(respuesta.status_code, 200, respuesta.data)
+        self.assertTrue(respuesta.data['archivado'])
+        self.assertTrue(Producto.objects.filter(pk=self.producto.pk, estado=False, eliminado=True).exists())
+        self.assertNotIn(self.producto.pk, [p['id'] for p in self.cliente.get('/api/productos/').data['productos']])
+        self.assertEqual(self.cliente.patch(f'/api/productos/{self.producto.pk}/', {'estado': True}, format='json').status_code, 404)
+        self.cliente.force_authenticate(self.cajero)
+        self.assertNotIn(self.producto.pk, [p['id'] for p in self.cliente.get('/api/ventas/').data['productos']])
+        self.assertEqual(self.post('/api/ventas/', self.venta()).status_code, 400)
+        self.assertTrue(MenuProducto.objects.filter(producto=self.producto).exists())
+        self.assertEqual(Venta.objects.get().detalleventa_set.get().producto, self.producto)
+        # Se puede crear un producto con el mismo nombre sin alterar la venta anterior.
+        self.cliente.force_authenticate(self.admin)
+        respuesta = self.post('/api/productos/', {
+            'nombre': self.producto.nombre, 'descripcion': 'Producto corregido',
+            'precio': 5500, 'categoria': self.producto.categoria_id,
+            'menu_ids': [self.producto.menuproducto_set.first().menu_id],
+            'estado': True,
+        })
+        self.assertEqual(respuesta.status_code, 201, respuesta.data)
+        self.assertNotEqual(respuesta.data['id'], self.producto.pk)
+        self.assertEqual(Producto.objects.filter(nombre=self.producto.nombre, eliminado=False).count(), 1)
+        self.assertEqual(Venta.objects.get().detalleventa_set.get().precio_unitario, 5000)
+
+    def test_eliminar_producto_con_pedido_pendiente(self):
+        self.cliente.force_authenticate(self.garzon)
+        respuesta = self.post('/api/restaurante/', {
+            'accion': 'pedido', 'codigo': str(uuid4()), 'punto_id': self.pos.pk,
+            'mesa_id': self.mesa.pk, 'items': [{'producto_id': self.producto.pk, 'cantidad': 1}],
+        })
+        self.assertEqual(respuesta.status_code, 200, respuesta.data)
+        self.assertFalse(Venta.objects.exists())
+        self.cliente.force_authenticate(self.admin)
+        respuesta = self.cliente.delete(f'/api/productos/{self.producto.pk}/')
+        self.assertEqual(respuesta.status_code, 200, respuesta.data)
+        self.assertTrue(respuesta.data['archivado'])
+        self.assertTrue(Producto.objects.filter(pk=self.producto.pk, eliminado=True, estado=False).exists())
+        self.assertTrue(MenuProducto.objects.filter(producto=self.producto).exists())
+        self.assertEqual(Pedido.objects.get().detallepedido_set.get().producto, self.producto)
+        # El pedido existente puede cobrarse aunque ya no se admitan nuevas ventas del producto.
+        self.cliente.force_authenticate(self.cajero)
+        self.assertEqual(self.post('/api/ventas/', self.venta(items=[], pedido_id=Pedido.objects.get().pk)).status_code, 201)
+
+    def test_eliminar_tarifas_y_atraccion_sin_historial(self):
+        self.cliente.force_authenticate(self.admin)
+        ruta = f'/api/atracciones/{self.atraccion.pk}/'
+        tarifa = self.crear_producto(self.boleteria, 'Infantil', 3500, atraccion=self.atraccion)
+        otra = Atraccion.objects.create(nombre='Otra atracción', descripcion='Prueba')
+        respuesta = self.cliente.delete(f'{ruta}entradas/{self.entrada.pk}/')
+        self.assertEqual(respuesta.status_code, 409, respuesta.data)
+        self.assertIn('entrada general', respuesta.data['error'])
+        self.assertEqual(self.cliente.delete(f'/api/atracciones/{otra.pk}/entradas/{tarifa.pk}/').status_code, 404)
+        respuesta = self.cliente.delete(f'{ruta}entradas/{tarifa.pk}/')
+        self.assertEqual(respuesta.status_code, 200, respuesta.data)
+        self.assertEqual([p['id'] for p in respuesta.data['productos']], [self.entrada.pk])
+        self.assertFalse(Producto.objects.filter(pk=tarifa.pk).exists())
+        self.assertFalse(MenuProducto.objects.filter(producto_id=tarifa.pk).exists())
+        # Borrar la atracción completa borra también sus tarifas sin uso.
+        tarifa2 = self.crear_producto(self.boleteria, 'Otra tarifa', 4000, atraccion=self.atraccion)
+        self.assertEqual(self.cliente.delete(ruta).status_code, 200)
+        self.assertFalse(Atraccion.objects.filter(pk=self.atraccion.pk).exists())
+        self.assertFalse(Producto.objects.filter(pk__in=[self.entrada.pk, tarifa2.pk]).exists())
+        self.assertFalse(MenuProducto.objects.filter(producto_id__in=[self.entrada.pk, tarifa2.pk]).exists())
+        self.assertTrue(Atraccion.objects.filter(pk=otra.pk).exists())
+        self.assertEqual(self.cliente.delete(f'/api/atracciones/{otra.pk}/').status_code, 200)
+
+    def test_eliminar_atraccion_con_ticket_archiva_toda_la_atraccion(self):
+        tarifa = self.crear_producto(self.boleteria, 'Infantil', 3500, atraccion=self.atraccion)
+        self.cliente.force_authenticate(self.cajero)
+        self.assertEqual(self.post('/api/jornadas/', {'accion': 'cerrar', 'monto': 10000}).status_code, 200)
+        self.cliente.force_authenticate(self.admin)
+        self.assertEqual(self.post('/api/jornadas/', {'accion': 'asignar', 'usuario_id': self.cajero.pk, 'punto_id': self.boleteria.pk}).status_code, 200)
+        self.cliente.force_authenticate(self.cajero)
+        self.assertEqual(self.post('/api/jornadas/', {'accion': 'abrir', 'monto': 10000}).status_code, 200)
+        datos = self.venta(punto_id=self.boleteria.pk, items=[
+            {'producto_id': tarifa.pk, 'cantidad': 1, 'confirmacion_tarifa': True}],
+            pagos=[{'medio': 'DEBITO', 'monto': 3500}])
+        self.assertEqual(self.post('/api/ventas/', datos).status_code, 201)
+        self.cliente.force_authenticate(self.admin)
+        ruta = f'/api/atracciones/{self.atraccion.pk}/'
+        respuesta = self.cliente.delete(f'{ruta}entradas/{tarifa.pk}/')
+        self.assertEqual(respuesta.status_code, 200, respuesta.data)
+        self.assertTrue(respuesta.data['archivado'])
+        self.assertEqual([p['id'] for p in respuesta.data['productos']], [self.entrada.pk])
+        self.assertTrue(Producto.objects.filter(pk=tarifa.pk, eliminado=True, estado=False).exists())
+        self.assertEqual(self.cliente.patch(f'{ruta}entradas/{tarifa.pk}/', {'estado': True}, format='json').status_code, 404)
+        # La lista de caja ya no contiene la tarifa archivada.
+        self.cliente.force_authenticate(self.cajero)
+        self.assertEqual([p['id'] for p in self.cliente.get('/api/ventas/').data['productos']], [self.entrada.pk])
+        self.cliente.force_authenticate(self.admin)
+        respuesta = self.cliente.delete(ruta)
+        self.assertEqual(respuesta.status_code, 200, respuesta.data)
+        self.assertTrue(respuesta.data['archivado'])
+        self.assertTrue(Atraccion.objects.filter(pk=self.atraccion.pk, estado=False, eliminado=True).exists())
+        self.assertEqual(self.cliente.get('/api/atracciones/').data, [])
+        # La entrada general no vendida tampoco se borra parcialmente.
+        self.assertEqual(Producto.objects.filter(pk__in=[self.entrada.pk, tarifa.pk], eliminado=True, estado=False).count(), 2)
+        self.assertEqual(MenuProducto.objects.filter(producto_id__in=[self.entrada.pk, tarifa.pk]).count(), 2)
+        self.assertEqual(TicketAtraccion.objects.get().detalle_venta.producto, tarifa)
+        self.assertEqual(self.cliente.patch(ruta, {'estado': True}, format='json').status_code, 404)
+        # Se puede crear una atracción nueva con el mismo nombre sin modificar tickets anteriores.
+        self.assertEqual(self.post('/api/atracciones/', {
+            'nombre': self.atraccion.nombre, 'descripcion': 'Nueva', 'estado': True,
+        }).status_code, 201)
+
     def test_cerrar_y_abrir_nueva_caja_misma_jornada(self):
         self.cliente.force_authenticate(self.cajero)
         self.assertEqual(self.post('/api/ventas/', self.venta()).status_code, 201)

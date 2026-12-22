@@ -25,6 +25,7 @@
 <tr><td>nombre</td><td>varchar(100)</td><td>No</td><td>—</td><td>—</td><td>Nombre</td></tr>
 <tr><td>descripcion</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Descripcion</td></tr>
 <tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+<tr><td>eliminado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Borrado lógico: oculta el registro del catálogo y conserva sus relaciones históricas. Valor inicial falso.</td></tr>
 </tbody></table>
 <h2 id="auth_group">auth_group</h2><p>Tabla de grupo</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
 <tr><td>id</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id</td></tr>
@@ -196,6 +197,7 @@
 <tr><td>requiere_preparacion</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Requiere preparacion</td></tr>
 <tr><td>imagen</td><td>varchar(255)</td><td>No</td><td>—</td><td>—</td><td>Imagen</td></tr>
 <tr><td>estado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Estado</td></tr>
+<tr><td>eliminado</td><td>bool</td><td>No</td><td>—</td><td>—</td><td>Borrado lógico: oculta el registro del catálogo y conserva sus relaciones históricas. Valor inicial falso.</td></tr>
 </tbody></table>
 <h2 id="punto_venta">punto_venta</h2><p>Tabla de punto venta</p><table><thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Nulo</th><th>Clave / índice</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
 <tr><td>id_punto_venta</td><td>integer AUTO_INCREMENT</td><td>No</td><td>PK, AI</td><td>—</td><td>Id punto venta</td></tr>

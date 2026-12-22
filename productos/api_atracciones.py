@@ -1,3 +1,5 @@
+from django.db import IntegrityError, transaction
+from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
 
 from rest_framework import serializers
@@ -11,7 +13,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from productos.models import Atraccion
-from productos.api import EsAdministrador, respuesta_errores
+from productos.api import (EsAdministrador, respuesta_errores,
+    eliminar_producto_sin_historial, respuesta_eliminacion_conflicto)
 
 
 class AtraccionSerializer(serializers.ModelSerializer):
@@ -34,7 +37,7 @@ class AtraccionSerializer(serializers.ModelSerializer):
             )
 
         existentes = Atraccion.objects.filter(
-            nombre__iexact=valor
+            nombre__iexact=valor, eliminado=False
         )
 
         if self.instance:
@@ -67,7 +70,7 @@ def datos_atraccion(atraccion):
                 'menu_ids': list(producto.menuproducto_set.values_list('menu_id', flat=True)),
                 'estado': producto.estado,
             }
-            for producto in atraccion.producto_set.all()
+            for producto in atraccion.producto_set.filter(eliminado=False)
         ],
     }
 
@@ -79,7 +82,7 @@ def atracciones_api(request):
 
     if request.method == 'GET':
 
-        atracciones = Atraccion.objects.prefetch_related(
+        atracciones = Atraccion.objects.filter(eliminado=False).prefetch_related(
             'producto_set'
         ).order_by('nombre')
 
@@ -101,25 +104,36 @@ def atracciones_api(request):
     )
 
 
-@api_view(['PATCH'])
+@api_view(['PATCH', 'DELETE'])
 @authentication_classes([SessionAuthentication])
 @permission_classes([IsAuthenticated, EsAdministrador])
 def atraccion_detalle_api(request, atraccion_id):
-
-    atraccion = get_object_or_404(
-        Atraccion,
-        pk=atraccion_id
-    )
-
-    serializer = AtraccionSerializer(
-        atraccion,
-        data=request.data,
-        partial=True
-    )
-
-    if not serializer.is_valid():
-        return respuesta_errores(serializer)
-
-    atraccion = serializer.save()
-
-    return Response(datos_atraccion(atraccion))
+    try:
+        with transaction.atomic():
+            atraccion = get_object_or_404(
+                Atraccion.objects.select_for_update(), pk=atraccion_id, eliminado=False
+            )
+            if request.method == 'DELETE':
+                # Si alguna tarifa tiene historial, se revierte todo el borrado
+                # y se archiva la atracción completa junto con sus tarifas.
+                try:
+                    with transaction.atomic():
+                        for producto in atraccion.producto_set.select_for_update().order_by('pk'):
+                            eliminar_producto_sin_historial(producto)
+                        atraccion.delete()
+                except ProtectedError:
+                    Atraccion.objects.filter(pk=atraccion_id).update(estado=False, eliminado=True)
+                    atraccion.producto_set.update(estado=False, eliminado=True)
+                    return Response({'archivado': True, 'mensaje': 'Atracción eliminada del catálogo. Se conservó el historial.'})
+                return Response({'archivado': False, 'mensaje': 'Atracción y sus entradas eliminadas correctamente.'})
+            serializer = AtraccionSerializer(
+                atraccion, data=request.data, partial=True
+            )
+            if not serializer.is_valid():
+                return respuesta_errores(serializer)
+            atraccion = serializer.save()
+            return Response(datos_atraccion(atraccion))
+    except IntegrityError:
+        if request.method == 'DELETE':
+            return respuesta_eliminacion_conflicto()
+        raise

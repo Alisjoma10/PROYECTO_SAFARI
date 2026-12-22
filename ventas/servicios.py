@@ -1,4 +1,5 @@
 from django.core.exceptions import ValidationError
+from django.db.models import Q
 
 from operaciones.models import AsignacionPuntoVenta, Caja, MovimientoCaja
 from productos.models import Producto, MenuProducto
@@ -26,10 +27,10 @@ def asignacion_actual(usuario, general, con_caja=False):
 
 def productos_pos(punto):
     return Producto.objects.filter(
-        estado=True, categoria__estado=True, categoria__tipo=punto.tipo,
+        estado=True, eliminado=False, categoria__estado=True, categoria__tipo=punto.tipo,
         menuproducto__menu__punto_venta=punto, menuproducto__menu__estado=True,
         menuproducto__menu__punto_venta__estado=True
-    ).select_related('categoria', 'atraccion').distinct().order_by('nombre')
+    ).filter(Q(atraccion__isnull=True) | Q(atraccion__eliminado=False)).select_related('categoria', 'atraccion').distinct().order_by('nombre')
 
 
 def entradas_base(atracciones_ids):
@@ -38,7 +39,7 @@ def entradas_base(atracciones_ids):
     """
     bases = {}
     imagenes = {}
-    for entrada in Producto.objects.filter(atraccion_id__in=atracciones_ids).order_by('pk'):
+    for entrada in Producto.objects.filter(atraccion_id__in=atracciones_ids, eliminado=False).order_by('pk'):
         bases.setdefault(entrada.atraccion_id, entrada.pk)
         if entrada.imagen:
             imagenes.setdefault(entrada.atraccion_id, entrada.imagen)

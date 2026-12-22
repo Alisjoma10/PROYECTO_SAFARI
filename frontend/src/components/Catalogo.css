@@ -17,11 +17,18 @@
 .producto-campos label.opcion-check { flex-direction: row; align-items: center; margin: 6px 0; font-weight: normal; }
 .selector-menus small { display: block; color: #677365; margin-top: 8px; }
 .acciones-form { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
-.acciones-producto { display: flex; gap: 8px; margin-top: 14px; }
-.acciones-producto button { flex: 1; min-width: 0; padding: 10px 5px !important; font-size: 13px; }
+.acciones-producto { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.acciones-producto button { flex: 1 1 85px; min-width: 0; padding: 10px 5px !important; font-size: 13px; }
 .aviso-producto { background: #e7ebdf; color: #30432c; padding: 14px; border-radius: 8px; margin: 16px 0; }
 .producto-inactivo { border-color: #c7c7c7; }
 .producto-precio .etiqueta-inactiva { color: #8a4135; background: #f6e7e2; }
 .gestion-productos .filtros-productos { grid-template-columns: 2fr 1fr 1fr 1fr auto; }
 @media (max-width: 1200px) { .gestion-productos .filtros-productos { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 650px) { .producto-campos, .gestion-productos .filtros-productos { grid-template-columns: 1fr; } .form-producto { padding: 16px; } }
+
+.gestion-productos .boton-eliminar { min-height: 46px; padding: 10px 12px; border: 1px solid #a03227; border-radius: 7px; color: #a03227; background: #fff; font-weight: 600; }
+.gestion-productos .boton-eliminar:hover:not(:disabled), .gestion-productos .boton-eliminar:focus-visible { background: #fce5e2; }
+.entrada-asociada { border-top: 1px solid #deded6; padding: 9px 0; }
+.entrada-asociada p { margin: 0 0 6px; }
+.acciones-entrada { display: flex; flex-wrap: wrap; gap: 8px; }
+.acciones-entrada button { flex: 1 1 105px; padding: 8px !important; font-size: 13px; }

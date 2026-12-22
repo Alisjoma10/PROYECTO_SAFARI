@@ -16,6 +16,8 @@ Se mantienen los pagos en efectivo, débito, crédito y transferencia, incluidos
 
 Las atracciones se administran desde Control de atracciones. La primera entrada registrada de cada atracción se considera general; las siguientes permiten definir tarifas diferenciadas y su requisito en la descripción. En caja se presenta una tarjeta por atracción con una fotografía compartida y, al elegir una tarifa diferenciada, el cajero confirma el requisito antes de agregarla. Esta confirmación no se guarda como un registro separado ni verifica documentalmente la edad del visitante.
 
+El administrador puede desactivar o eliminar productos, atracciones y sus tarifas. Desactivar permite habilitar el registro nuevamente. Eliminar retira el registro de los catálogos y puntos de venta; si no existen pedidos, ventas ni tickets relacionados, se borra físicamente, y si existe historial, se conserva internamente mediante borrado lógico. Los comprobantes y las cuentas pendientes no se eliminan. Para evitar que una tarifa diferenciada pase a ser general por error, si aún existen otras entradas de una atracción se deben eliminar primero esas tarifas antes de eliminar su entrada general, o desactivar la general.
+
 El catálogo inicial considera 38 productos de restaurante, 4 entradas de atracciones y 56 mesas. Las fotografías de los productos están incorporadas en los archivos del proyecto para evitar depender de su descarga durante la venta. Algunas fotos del catálogo original son ilustrativas o compartidas por varias presentaciones; conviene reemplazarlas por fotografías específicas cuando el parque las facilite. La tienda comienza sin productos, ya que su catálogo real debe ser informado por el parque. Los precios corresponden a los datos iniciales revisados durante el desarrollo y pueden actualizarse desde administración.
 
 ## Tecnologías utilizadas
@@ -91,6 +93,8 @@ python manage.py createsuperuser --settings=config.settings_local
 
 Esta opción crea una base de datos local persistente llamada `db.sqlite3`. No se recomienda para la operación simultánea de un parque real. La carga inicial de datos solo se debe realizar una vez en una base nueva, para no sobrescribir registros modificados durante el uso.
 
+**Actualización de una instalación existente:** detener Django y React, respaldar la base de datos y ejecutar solamente `python manage.py migrate` (con `--settings=config.settings_local` si se usa SQLite). La migración añade el campo `eliminado` a las tablas `producto` y `atraccion`; no se vuelve a importar el SQL ni a cargar los datos iniciales.
+
 ### 3. Iniciar el sistema
 
 Instalar las dependencias de React:
@@ -140,7 +144,7 @@ npm.cmd --prefix frontend run build
 python manage.py test pruebas_e2e --settings=config.settings_e2e -v 2
 ```
 
-Las pruebas usan bases de datos temporales SQLite, sin alterar la base habitual. La prueba integral simula una jornada con distintos usuarios, pedidos, traslado de mesa, cobro, impresión, cierre de cajas y reportes; otra prueba verifica el catálogo, la venta combinada con productos precargados y la creación y venta de tarifas diferenciadas de atracciones. Las capturas quedan en `evidencias_e2e/`. En la revisión de esta versión aprobaron las 29 pruebas de Django y las 2 pruebas de navegador.
+Las pruebas usan bases de datos temporales SQLite, sin alterar la base habitual. La prueba integral simula una jornada con distintos usuarios, pedidos, traslado de mesa, cobro, impresión, cierre de cajas y reportes; otra prueba verifica el catálogo, la venta combinada con productos precargados y la creación y venta de tarifas diferenciadas de atracciones. Las capturas quedan en `evidencias_e2e/`. También se incluyen pruebas de eliminación administrativa, archivo de registros con historial y protección de las tarifas diferenciadas. En la revisión se aprobaron 35 pruebas de Django y 3 pruebas de navegador, utilizando SQLite temporal.
 
 ## Documentación de la base de datos
 

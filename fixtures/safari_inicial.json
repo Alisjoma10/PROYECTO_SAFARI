@@ -156,7 +156,8 @@
     "fields": {
       "nombre": "Safari Expedition",
       "descripcion": "Recorrido temático en bote eléctrico con guía, animales y figuras animatrónicas.",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -165,7 +166,8 @@
     "fields": {
       "nombre": "Safari Jurásico",
       "descripcion": "Recorrido en vehículo para conocer dinosaurios animatrónicos de tamaño real.",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -174,7 +176,8 @@
     "fields": {
       "nombre": "Safari Felinos",
       "descripcion": "Experiencia en vehículo acondicionado para observar leones africanos de cerca.",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -183,7 +186,8 @@
     "fields": {
       "nombre": "Safari Herbívoros",
       "descripcion": "Recorrido en vehículo para observar animales herbívoros, incluida la jirafa Shaka.",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -197,7 +201,8 @@
       "precio": 14500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_c7ac3fb3737144cd91677d7605fab82d.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -211,7 +216,8 @@
       "precio": 13000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_8c7aead030fd4c2499194cfce083b053.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -225,7 +231,8 @@
       "precio": 13500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_b7ece326412d49c59bdec8f2fd1b4941.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -239,7 +246,8 @@
       "precio": 9500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_8050df8d8d1b4a259f1052108ca15114.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -253,7 +261,8 @@
       "precio": 8990,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_3ec0e6628738482fa5a3c6561bef3fbe.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -267,7 +276,8 @@
       "precio": 9500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_7799c5c528b04c2298df8ae8d3f5dfee.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -281,7 +291,8 @@
       "precio": 9500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_35301c8ca07b4c5f983912f97b6011ff.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -295,7 +306,8 @@
       "precio": 7500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_b9880740183742958be12b39b153272b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -309,7 +321,8 @@
       "precio": 2500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_a8d8e040a1e74d1eb11ff14a55e94837.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -323,7 +336,8 @@
       "precio": 3500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_a8d8e040a1e74d1eb11ff14a55e94837.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -337,7 +351,8 @@
       "precio": 2500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_a8d8e040a1e74d1eb11ff14a55e94837.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -351,7 +366,8 @@
       "precio": 3500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_a8d8e040a1e74d1eb11ff14a55e94837.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -365,7 +381,8 @@
       "precio": 4500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_b10bba9938d644de82ebdbb3f164d96a.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -379,7 +396,8 @@
       "precio": 5500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_a55e54c01fb1448b9da9cafd1fbf3b2a.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -393,7 +411,8 @@
       "precio": 3500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_1756ac3ee2804a2085fdf975775efaf7.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -407,7 +426,8 @@
       "precio": 2000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/restaurante/586d56_a53138805dbc4b758e1013af30d217ad.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -421,7 +441,8 @@
       "precio": 2000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/restaurante/586d56_a53138805dbc4b758e1013af30d217ad.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -435,7 +456,8 @@
       "precio": 2000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/restaurante/586d56_a53138805dbc4b758e1013af30d217ad.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -449,7 +471,8 @@
       "precio": 2000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/restaurante/586d56_a53138805dbc4b758e1013af30d217ad.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -463,7 +486,8 @@
       "precio": 7500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_9ab7bb928d914dc7988ba5ca9ccf2af6.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -477,7 +501,8 @@
       "precio": 9500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_9ab7bb928d914dc7988ba5ca9ccf2af6.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -491,7 +516,8 @@
       "precio": 5500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_5348b70b5e6e45d79dcff776a9bb3587.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -505,7 +531,8 @@
       "precio": 7500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_5348b70b5e6e45d79dcff776a9bb3587.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -519,7 +546,8 @@
       "precio": 6500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_502a9eec6ea44c89a4b1dbad726ed8d5.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -533,7 +561,8 @@
       "precio": 8500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_502a9eec6ea44c89a4b1dbad726ed8d5.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -547,7 +576,8 @@
       "precio": 7000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_9b03ce96c32d47cda07b04aa0829904b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -561,7 +591,8 @@
       "precio": 9000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_9b03ce96c32d47cda07b04aa0829904b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -575,7 +606,8 @@
       "precio": 5500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_830ef34c9c354299a0ad61600ea42fa5.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -589,7 +621,8 @@
       "precio": 7500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_830ef34c9c354299a0ad61600ea42fa5.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -603,7 +636,8 @@
       "precio": 5500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_62ed16f392c54de387037c30c60a4a7b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -617,7 +651,8 @@
       "precio": 7500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_62ed16f392c54de387037c30c60a4a7b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -631,7 +666,8 @@
       "precio": 9000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_59d838433e4e4bacb398e5fdb9e8279b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -645,7 +681,8 @@
       "precio": 7000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_8ccbabf387b74c5bb2b144bb9fd42b32.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -659,7 +696,8 @@
       "precio": 6000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_f6b26dd79c7d4679aa65411ffc0f9051.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -673,7 +711,8 @@
       "precio": 4500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_0564aaa7bfde42c184587bdae5e076ad.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -687,7 +726,8 @@
       "precio": 6000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_b8bd6afaf515427c8fe89b9e8dc7dbf1.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -701,7 +741,8 @@
       "precio": 3500,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_7b6b864c45324010b8c784089b93597b.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -715,7 +756,8 @@
       "precio": 3000,
       "requiere_preparacion": true,
       "imagen": "/imagenes/restaurante/586d56_48c372602c3e416aa324051e256ea4f3.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -729,7 +771,8 @@
       "precio": 7000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/atracciones/1ef62a_25ad271fe0004fcaac7daa3f39f8cf70.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -743,7 +786,8 @@
       "precio": 7000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/atracciones/586d56_e159c2041a5b44449dfe70c7a7a14788.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -757,7 +801,8 @@
       "precio": 8000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/atracciones/586d56_03b848e9572e47fd9f5b78a6a82611d6.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {
@@ -771,7 +816,8 @@
       "precio": 7000,
       "requiere_preparacion": false,
       "imagen": "/imagenes/atracciones/586d56_54a1f90465534739a904c668f94342ae.webp",
-      "estado": true
+      "estado": true,
+      "eliminado": false
     }
   },
   {

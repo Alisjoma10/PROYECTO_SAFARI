@@ -28,6 +28,7 @@ class Atraccion(models.Model):
     nombre = models.CharField(max_length=100)
     descripcion = models.CharField(max_length=255)
     estado = models.BooleanField(default=True)
+    eliminado = models.BooleanField(default=False)
 
     class Meta:
         db_table = 'atraccion'
@@ -65,6 +66,7 @@ class Producto(models.Model):
     requiere_preparacion = models.BooleanField(default=False)
     imagen = models.CharField(max_length=255, blank=True)
     estado = models.BooleanField(default=True)
+    eliminado = models.BooleanField(default=False)
 
     class Meta:
         db_table = 'producto'

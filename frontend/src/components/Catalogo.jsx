@@ -199,6 +199,28 @@ export default function Catalogo({ consultarAPI, csrfToken }) {
     }
   }
 
+  async function eliminarProducto(producto) {
+    if (!window.confirm(`¿Eliminar definitivamente "${producto.nombre}"? Si tiene ventas o pedidos, se retirará del catálogo conservando su historial.`)) return
+    setError('')
+    setAviso('')
+    setOcupado(true)
+    try {
+      const resultado = await consultarAPI(`/api/productos/${producto.id}/`, {
+        method: 'DELETE', headers: { 'X-CSRFToken': csrfToken },
+      })
+      setDatos(anterior => ({
+        ...anterior,
+        productos: anterior.productos.filter(p => p.id !== producto.id),
+      }))
+      setAviso(resultado.archivado ? `Producto eliminado del catálogo: ${producto.nombre}. Se conservó su historial.` : `Producto eliminado: ${producto.nombre}.`)
+    } catch (fallo) {
+      setError(fallo.message)
+    } finally {
+      setOcupado(false)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   function limpiarFiltros() {
     setBusqueda('')
     setCategoria('')
@@ -269,6 +291,8 @@ export default function Catalogo({ consultarAPI, csrfToken }) {
                   onClick={() => { abrirFormulario(producto); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Editar</button>
                 <button className={producto.estado ? 'boton-desactivar' : 'boton-principal'} disabled={ocupado || !!edicion}
                   onClick={() => cambiarEstado(producto)}>{producto.estado ? 'Desactivar' : 'Activar'}</button>
+                <button type="button" className="boton-eliminar" disabled={ocupado || !!edicion}
+                  onClick={() => eliminarProducto(producto)}>Eliminar</button>
               </div>
             </div>
           </article>

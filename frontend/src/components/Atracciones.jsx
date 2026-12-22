@@ -201,6 +201,32 @@ export default function Atracciones({
     } catch (fallo) {setError(fallo.message)} finally {setProcesando(false)}
   }
 
+  async function eliminarAtraccion(atraccion) {
+    if (!window.confirm(`¿Eliminar definitivamente "${atraccion.nombre}" y sus ${atraccion.productos.length} entradas asociadas? Las ventas y los tickets anteriores se conservarán.`)) return
+    setProcesando(true); setError(''); setMensaje('')
+    try {
+      const resultado = await consultarAPI(`/api/atracciones/${atraccion.id}/`, {
+        method: 'DELETE', headers: {'X-CSRFToken': csrfToken},
+      })
+      setAtracciones(anterior => anterior.filter(item => item.id !== atraccion.id))
+      setMensaje(resultado.mensaje)
+    } catch (fallo) { setError(fallo.message) }
+    finally { setProcesando(false); window.scrollTo({top: 0, behavior: 'smooth'}) }
+  }
+
+  async function eliminarEntrada(atraccion, producto) {
+    if (!window.confirm(`¿Eliminar definitivamente la entrada "${producto.nombre}"? Se conservará el historial de los tickets vendidos.`)) return
+    setProcesando(true); setError(''); setMensaje('')
+    try {
+      const resultado = await consultarAPI(`/api/atracciones/${atraccion.id}/entradas/${producto.id}/`, {
+        method: 'DELETE', headers: {'X-CSRFToken': csrfToken},
+      })
+      actualizarLista(resultado)
+      setMensaje(resultado.archivado ? 'Entrada eliminada del catálogo. Se conservó el historial.' : 'Entrada eliminada correctamente.')
+    } catch (fallo) { setError(fallo.message) }
+    finally { setProcesando(false); window.scrollTo({top: 0, behavior: 'smooth'}) }
+  }
+
   const filtradas = atracciones.filter(atraccion => {
 
     const coincideNombre = atraccion.nombre
@@ -432,16 +458,21 @@ export default function Atracciones({
 
               {[...atraccion.productos].sort((a,b)=>a.id-b.id).map((producto, indice) => (
 
-                <p key={producto.id}>
+                <div className="entrada-asociada" key={producto.id}>
+                  <p>
 
                   {producto.nombre}
                   {indice === 0 ? ' (General)' : ' (Diferenciada)'}
                   {' — '}
                   {formatoPrecio(producto.precio)}
                   {!producto.estado && ' (Inactivo)'}
-                  {' '}<button className="boton-secundario" disabled={procesando} onClick={()=>abrirEntrada(atraccion,producto)}>Editar entrada</button>
-
-                </p>
+                  </p>
+                  <div className="acciones-entrada">
+                    <button className="boton-secundario" disabled={procesando || !!form || !!entrada} onClick={()=>abrirEntrada(atraccion,producto)}>Editar entrada</button>
+                    <button type="button" className="boton-eliminar" disabled={procesando || !!form || !!entrada}
+                      onClick={()=>eliminarEntrada(atraccion,producto)}>Eliminar entrada</button>
+                  </div>
+                </div>
 
               ))}
 
@@ -472,6 +503,9 @@ export default function Atracciones({
                     ? 'Deshabilitar'
                     : 'Habilitar'}
                 </button>
+                <button type="button" className="boton-eliminar"
+                  disabled={procesando || !!form || !!entrada}
+                  onClick={() => eliminarAtraccion(atraccion)}>Eliminar atracción</button>
 
               </div>
 

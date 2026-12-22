@@ -46,7 +46,7 @@ def buscar_por_nombres(modelo, nombres):
     filtro = Q()
     for nombre in nombres:
         filtro |= Q(nombre__iexact=nombre)
-    encontrados = list(modelo.objects.filter(filtro).order_by('pk')[:2])
+    encontrados = list(modelo.objects.filter(filtro, eliminado=False).order_by('pk')[:2])
     if len(encontrados) > 1:
         raise CommandError(f'Hay registros duplicados o ambiguos para {nombres[0]}. Revísalos antes de cargar.')
     return encontrados[0] if encontrados else None
@@ -68,7 +68,7 @@ class Command(BaseCommand):
             if producto and MenuProducto.objects.filter(producto=producto).exclude(menu__punto_venta__tipo='ATRACCIONES').exists():
                 raise CommandError(f'El producto {producto.nombre} pertenece a un menú incompatible.')
             if atraccion:
-                otros = Producto.objects.filter(atraccion=atraccion)
+                otros = Producto.objects.filter(atraccion=atraccion, eliminado=False)
                 if producto:
                     otros = otros.exclude(pk=producto.pk)
                 for otro in otros:

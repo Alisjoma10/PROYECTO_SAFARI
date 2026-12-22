@@ -1,4 +1,5 @@
-from django.db import transaction
+from django.db import IntegrityError, transaction
+from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers
 from rest_framework.authentication import SessionAuthentication
@@ -129,14 +130,14 @@ def datos_producto(producto):
 
 def datos_catalogo():
     categorias = Categoria.objects.order_by('nombre')
-    atracciones = Atraccion.objects.order_by('nombre')
+    atracciones = Atraccion.objects.filter(eliminado=False).order_by('nombre')
     puntos = PuntoVenta.objects.order_by('nombre')
     menus = Menu.objects.select_related('punto_venta').order_by(
         'punto_venta__nombre', 'nombre'
     )
 
     return {
-        'productos': [datos_producto(p) for p in consulta_productos().order_by('nombre')],
+        'productos': [datos_producto(p) for p in consulta_productos().filter(eliminado=False).order_by('nombre')],
         'categorias': [
             {'id': c.pk, 'nombre': c.nombre, 'estado': c.estado, 'tipo': c.tipo}
             for c in categorias
@@ -160,6 +161,29 @@ def datos_catalogo():
             for m in menus
         ],
     }
+
+
+def eliminar_producto_sin_historial(producto):
+    # El vínculo con el menú es configuración, no historial de ventas.
+    # Las demás relaciones PROTECT se respetan. El llamador debe usar
+    # una transacción para restaurar los vínculos si el borrado falla.
+    MenuProducto.objects.filter(producto=producto).delete()
+    producto.delete()
+
+
+def eliminar_o_archivar_producto(producto):
+    # El savepoint restaura los vínculos con menús si PROTECT impide borrar.
+    try:
+        with transaction.atomic():
+            eliminar_producto_sin_historial(producto)
+    except ProtectedError:
+        Producto.objects.filter(pk=producto.pk).update(estado=False, eliminado=True)
+        return True
+    return False
+
+
+def respuesta_eliminacion_conflicto():
+    return Response({'error': 'No se pudo completar la eliminación. Actualiza el catálogo e inténtalo de nuevo.'}, status=409)
 
 
 def respuesta_errores(serializer):
@@ -192,21 +216,30 @@ def catalogo_api(request):
     return Response(datos, status=201)
 
 
-@api_view(['PATCH'])
+@api_view(['PATCH', 'DELETE'])
 @authentication_classes([SessionAuthentication])
 @permission_classes([IsAuthenticated, EsAdministrador])
 def producto_detalle_api(request, producto_id):
-    with transaction.atomic():
-        producto = get_object_or_404(
-            Producto.objects.select_for_update(), pk=producto_id
-        )
-        if producto.atraccion_id or producto.categoria.tipo == 'ATRACCIONES':
-            return Response({'error': 'Administra las entradas desde Control de atracciones.'}, status=400)
-        serializer = ProductoSerializer(producto, data=request.data, partial=True)
-        if not serializer.is_valid():
-            return respuesta_errores(serializer)
-        if serializer.validated_data.get('categoria', producto.categoria).tipo == 'ATRACCIONES':
-            return Response({'error': 'Administra las entradas desde Control de atracciones.'}, status=400)
-        producto = serializer.save()
-        datos = datos_producto(consulta_productos().get(pk=producto.pk))
+    try:
+        with transaction.atomic():
+            producto = get_object_or_404(
+                Producto.objects.select_for_update(), pk=producto_id, eliminado=False
+            )
+            if producto.atraccion_id or producto.categoria.tipo == 'ATRACCIONES':
+                return Response({'error': 'Administra las entradas desde Control de atracciones.'}, status=400)
+            if request.method == 'DELETE':
+                archivado = eliminar_o_archivar_producto(producto)
+                return Response({'mensaje': 'Producto eliminado del catálogo. Se conservó el historial.' if archivado
+                                             else 'Producto eliminado correctamente.', 'archivado': archivado})
+            serializer = ProductoSerializer(producto, data=request.data, partial=True)
+            if not serializer.is_valid():
+                return respuesta_errores(serializer)
+            if serializer.validated_data.get('categoria', producto.categoria).tipo == 'ATRACCIONES':
+                return Response({'error': 'Administra las entradas desde Control de atracciones.'}, status=400)
+            producto = serializer.save()
+            datos = datos_producto(consulta_productos().get(pk=producto.pk))
+    except IntegrityError:
+        if request.method == 'DELETE':
+            return respuesta_eliminacion_conflicto()
+        raise
     return Response(datos)

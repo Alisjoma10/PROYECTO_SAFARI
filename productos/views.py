@@ -9,7 +9,7 @@ from operaciones.models import PuntoVenta
 def lista_productos(request):
 
     productos = Producto.objects.filter(
-        estado=True
+        estado=True, eliminado=False
     ).select_related(
         'categoria'
     ).prefetch_related(

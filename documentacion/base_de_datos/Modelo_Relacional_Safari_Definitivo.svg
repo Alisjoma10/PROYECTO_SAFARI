@@ -348,7 +348,7 @@
 <text text-anchor="start" x="1195.5" y="-2656" font-family="Arial" font-size="10.00">PK id_atraccion : integer AUTO_INCREMENT</text>
 <text text-anchor="start" x="1195.5" y="-2635" font-family="Arial" font-size="10.00">nombre : varchar(100)</text>
 <text text-anchor="start" x="1195.5" y="-2614" font-family="Arial" font-size="10.00">descripcion : varchar(255)</text>
-<text text-anchor="start" x="1195.5" y="-2593" font-family="Arial" font-size="10.00">estado : bool</text>
+<text text-anchor="start" x="1195.5" y="-2593" font-family="Arial" font-size="10.00">estado, eliminado : bool</text>
 <polygon fill="none" stroke="#7f643d" points="1189.5,-2584.5 1189.5,-2691.5 1405.5,-2691.5 1405.5,-2584.5 1189.5,-2584.5"/>
 </g>
 <!-- categoria -->
@@ -413,7 +413,7 @@
 <text text-anchor="start" x="904" y="-2657" font-family="Arial" font-size="10.00">precio : integer UNSIGNED</text>
 <text text-anchor="start" x="904" y="-2636" font-family="Arial" font-size="10.00">requiere_preparacion : bool</text>
 <text text-anchor="start" x="904" y="-2615" font-family="Arial" font-size="10.00">imagen : varchar(255)</text>
-<text text-anchor="start" x="904" y="-2594" font-family="Arial" font-size="10.00">estado : bool</text>
+<text text-anchor="start" x="904" y="-2594" font-family="Arial" font-size="10.00">estado, eliminado : bool</text>
 <polygon fill="none" stroke="#7f643d" points="898,-2585 898,-2797 1112,-2797 1112,-2585 898,-2585"/>
 </g>
 <!-- menu_producto&#45;&gt;producto -->
